@@ -1,2 +1,0 @@
-copper=6
-scrap=30
