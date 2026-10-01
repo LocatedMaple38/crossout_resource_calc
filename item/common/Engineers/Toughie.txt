@@ -1,0 +1,2 @@
+copper=14
+scrap=70

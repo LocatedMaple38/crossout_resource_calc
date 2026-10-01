@@ -1,0 +1,4 @@
+copper=130
+scrap=650
+add=common/Engineers/Radio.txt, 1
+add=common/Engineers/Small_wheel.txt, 1

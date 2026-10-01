@@ -1,0 +1,6 @@
+copper=100
+scrap=50
+wires=100
+plastic=50
+add=rare/Scavengers/RD-1_Listener.txt, 1
+add=rare/Engineers/TS-1_Horizon.txt, 1

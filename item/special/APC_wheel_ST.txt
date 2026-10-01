@@ -1,0 +1,6 @@
+copper=100
+scrap=50
+wires=100
+plastic=50
+add=rare/Scavengers/Large_wheel_ST.txt, 2
+add=rare/Engineers/Balloon_tyer_ST.txt, 2

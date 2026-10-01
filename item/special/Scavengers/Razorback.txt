@@ -1,0 +1,6 @@
+copper=100
+scrap=50
+wires=100
+plastic=50
+add=rare/Scavengers/Trucker.txt, 1
+add=rare/Engineers/Little_Boy_6LB.txt, 1

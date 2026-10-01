@@ -1,0 +1,6 @@
+copper=100
+scrap=50
+wires=100
+plastic=50
+add=rare/Nomads/ST-M23_Defender.txt, 1
+add=rare/Engineers/AC43_Rapier.txt, 1

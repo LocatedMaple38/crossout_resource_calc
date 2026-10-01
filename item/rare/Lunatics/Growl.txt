@@ -1,0 +1,4 @@
+copper=130
+scrap=700
+add=common/Engineers/Sprinter.txt, 1
+add=common/Engineers/Lupara.txt, 1

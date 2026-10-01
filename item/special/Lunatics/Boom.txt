@@ -1,0 +1,6 @@
+copper=100
+scrap=50
+wires=100
+plastic=50
+add=rare/Lunatics/Wasp.txt, 1
+add=rare/Engineers/Fuel_tank.txt, 1
