@@ -1231,11 +1231,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\home\\maple\\git\\crossout_resource_calc\\GUI\\GUI.csproj",
-      "projectName": "GUI",
-      "projectPath": "F:\\home\\maple\\git\\crossout_resource_calc\\GUI\\GUI.csproj",
+      "projectUniqueName": "F:\\home\\maple\\git\\crossout_resource_calc\\gui\\gui.csproj",
+      "projectName": "gui",
+      "projectPath": "F:\\home\\maple\\git\\crossout_resource_calc\\gui\\gui.csproj",
       "packagesPath": "C:\\Users\\d.rollingson\\.nuget\\packages\\",
-      "outputPath": "F:\\home\\maple\\git\\crossout_resource_calc\\GUI\\obj\\",
+      "outputPath": "F:\\home\\maple\\git\\crossout_resource_calc\\gui\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\d.rollingson\\AppData\\Roaming\\NuGet\\NuGet.Config",

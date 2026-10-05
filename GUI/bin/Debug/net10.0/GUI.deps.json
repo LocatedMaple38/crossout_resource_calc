@@ -6,12 +6,12 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "GUI/1.0.0": {
+      "gui/1.0.0": {
         "dependencies": {
           "CrossPlatformDrawer": "1.4.1"
         },
         "runtime": {
-          "GUI.dll": {}
+          "gui.dll": {}
         }
       },
       "Avalonia/11.3.17": {
@@ -382,7 +382,7 @@
     }
   },
   "libraries": {
-    "GUI/1.0.0": {
+    "gui/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

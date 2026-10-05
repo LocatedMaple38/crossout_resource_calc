@@ -1,20 +1,22 @@
-﻿using CrossPlatformDrawer;
+﻿using Avalonia.Remote.Protocol.Input;
+using CrossPlatformDrawer;
 using CrossPlatformDrawer.Shapes;
-using HarfBuzzSharp;
 using SkiaSharp;
+using System;
 
-namespace CPDrawerDemo
+
+namespace CrossoutCalc
 {
     class Program
     {
         static void Main(string[] args)
         {
-            CPDrawer drawer = new CPDrawer(400, 400);
-            drawer.ContinuousUpdate = false;
+            
+            CPDrawer drawer = new CPDrawer(400, 400, false);
             drawer.BackgroundColor = SKColors.White;
+            drawer.ShowFPS = true;
             Topbar(drawer);
-            drawer.Render();
-
+            mouse(drawer);
 
             Console.ReadLine();
         }
@@ -25,6 +27,20 @@ namespace CPDrawerDemo
 
             TopbarGroup.Add(TopbarRect);
             return;
+        }
+        static void mouse(CPDrawer drawer)
+        {
+            drawer.MouseMove += (point, drawer) =>
+            {
+                Console.WriteLine($"Mouse at: {point.X}, {point.Y}");
+                drawer.Render();
+            };
+            
+        }
+        void Draw(CPDrawer drawer)
+        {
+
+            drawer.Render();
         }
     }
 }
