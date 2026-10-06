@@ -1,46 +1,53 @@
 ﻿using Avalonia.Remote.Protocol.Input;
 using CrossPlatformDrawer;
-using CrossPlatformDrawer.Shapes;
 using SkiaSharp;
 using System;
 
-
 namespace CrossoutCalc
 {
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            
-            CPDrawer drawer = new CPDrawer(400, 400, false);
-            drawer.BackgroundColor = SKColors.White;
-            drawer.ShowFPS = true;
-            Topbar(drawer);
-            mouse(drawer);
+	class Program
+	{
+		static string[] cat = {"wepons", "movement", "hardwaer", "cabin", "cart"};
+		static CPDrawer drawer = new CPDrawer(400, 400, false);
+		
+		static void Main(string[] args)
+		{
+			drawer.BackgroundColor = SKColors.White;
+			Topbar();
+			mouse();
+			Console.ReadLine();
+		}
 
-            Console.ReadLine();
-        }
-        static void Topbar(CPDrawer drawer)
-        {
-            var TopbarGroup = drawer.AddGroup(0, 0);
-            var TopbarRect = new CRectangle(0, 0, 400, 50, SKColors.LightGray);
+		static void Topbar()
+		{
+			var TopbarGroup = drawer.AddGroup(0, 0);
+			drawer.AddRectangle(0, 0, 400, 50, SKColors.LightGray);
+			for (int i = 0; i < cat.Length; i++){
+                                drawer.AddRectangle(5+(50*i), 5, 40, 40, SKColors.White);
+                        }	
+			//TopbarGroup.Add(TopbarRect);
+			return;
+		}
 
-            TopbarGroup.Add(TopbarRect);
-            return;
-        }
-        static void mouse(CPDrawer drawer)
-        {
-            drawer.MouseMove += (point, drawer) =>
-            {
-                Console.WriteLine($"Mouse at: {point.X}, {point.Y}");
-                drawer.Render();
-            };
-            
-        }
-        void Draw(CPDrawer drawer)
-        {
+		static void mouse()
+		{
+			drawer.MouseLeftClick += (point, draer) =>
+			{
+				Console.WriteLine($"pos: {point.X}, {point.Y}");
+				
+				for (int i = 0; i < cat.Length; i++)
+				{
+					if(point.X >= (5+(50*i)) && point.X >= 40 && point.Y >= 5 && point.Y <= 40)
+					{
+						drawer.AddRectangle(5+(50*i), 5, 40, 40, SKColors.Red);
+					}
+				}
+			};
+		}
 
-            drawer.Render();
-        }
-    }
+		void Draw()
+		{
+
+		}
+	}
 }
