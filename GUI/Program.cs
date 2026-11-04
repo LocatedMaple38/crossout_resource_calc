@@ -5,6 +5,7 @@ using SkiaSharp;
 using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 
 namespace CrossoutCalc
 {
@@ -23,11 +24,11 @@ namespace CrossoutCalc
 
 		static void Topbar(CPDrawer drawer, int topbar_height)
 		{
-			string[] Root_categories = {"wepons", "movement", "hardwaer", "cabin", "cart"};
+			string[] Root_categories = { "weapons", "movement", "hardwaer", "cabin", "cart"};
 			bool[] Root_categories_selected = new bool[Root_categories.Length];
 			Root_categories_selected[0] = true; // Default selection for the first category
 			
-			string[] wepons = {"machinegun", "shotgun", "autocannon", "cannon", "rocket", "Grenade Launcher", "Energy Weapon", "Crossbow", "Melee Weapon", "Flame Weapon", "Cryogenic Weapon", "Minelayers", "Disk Launchers", "Drones", "Uncategorized Weapons"};
+			string[] weapons = {"machinegun", "shotgun", "autocannon", "cannon", "rocket", "Grenade Launcher", "Energy Weapon", "Crossbow", "Melee Weapon", "Flame Weapon", "Cryogenic Weapon", "Minelayers", "Disk Launchers", "Drones", "Uncategorized Weapons"};
 			
 			mouse_root_cat(drawer, Root_categories, Root_categories_selected);
 
@@ -43,7 +44,7 @@ namespace CrossoutCalc
 				}
 				else
 				{
-				rec[i] = new CRectangle(5 + (50*i), 5, 40, 40, SKColors.White);
+					rec[i] = new CRectangle(5 + (50*i), 5, 40, 40, SKColors.White);
 				}
 				TopbarGroup.Add(rec[i]);
 			}
@@ -52,10 +53,10 @@ namespace CrossoutCalc
 			{
 				case bool[] selected when selected[0] == true:
 					drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height * 2, SKColors.LightGray);
-
-					for (int i = 0; i < wepons.Length; i++)
+					DrawItem(drawer);
+					for (int i = 0; i < weapons.Length; i++)
 					{
-						drawer.AddText(wepons[i], 10, i * (100 + wepons[i].Length), topbar_height * 2, SKColors.Black);
+						drawer.AddText(weapons[i], 10, i * (100 + weapons[i].Length), topbar_height * 2, SKColors.Black);
 					}
 
 					break;
@@ -124,5 +125,15 @@ namespace CrossoutCalc
 		{
 			
 		}
+
+		static void DrawItem(CPDrawer drawer)
+		{
+			string[] items = Directory.GetFiles("../Items/");
+			for (int i = 0; i < items.Length; i++)
+            {
+				Console.WriteLine(items[i]);
+            }
+            
+        }
 	}
 }

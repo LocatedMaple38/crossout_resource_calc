@@ -1,0 +1,6 @@
+copper=6
+scrap=30
+cat root=weapons
+cat sub=cannon
+fac=engineers
+class=common
