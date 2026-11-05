@@ -19,8 +19,9 @@ namespace GUI
 			CPDrawer drawer = new(400, 400, false, default);
 			int topbar_height = 50;
 			drawer.BackgroundColor = SKColors.White;
-			Topbar(drawer, topbar_height); // Draw the top bar with categories
-			Rareaty(topbar_height, drawer); // Draw the rarity sections
+            Rareaty(topbar_height, drawer); // Draw the rarity sections
+            Topbar(drawer, topbar_height); // Draw the top bar with categories
+			
 			Console.ReadLine();
 
 		}
@@ -158,8 +159,10 @@ namespace GUI
 		static void DrawItem(CPDrawer drawer, string[] weapons, int topbar_height)
 		{
 
-            string[] files = Directory.GetFiles($"{Directory.GetParent(Directory.GetCurrentDirectory())}/item/", "*.txt");
-
+            string item = $"{Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.Parent}/item";
+			Console.WriteLine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.Parent);
+			
+			string[] files = Directory.GetFiles(item, "*.txt");
             for (int i = 0; i < files.Length; i++)
 			{
 				int x = 0, y = 0;
@@ -195,7 +198,8 @@ namespace GUI
                                 break;
                         }
                     }
-                    drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory())}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
+                    drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.Parent}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
+
                 }
 			}
         }
