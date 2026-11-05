@@ -136,3 +136,13 @@ F:/home/maple/git/crossout_resource_calc/gui/obj/Debug/net10.0/ref/gui.dll
 /home/maple/git/crossout_resource_calc/GUI/obj/Debug/net10.0/GUI.pdb
 /home/maple/git/crossout_resource_calc/GUI/obj/Debug/net10.0/GUI.genruntimeconfig.cache
 /home/maple/git/crossout_resource_calc/GUI/obj/Debug/net10.0/ref/GUI.dll
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.csproj.AssemblyReference.cache
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\Avalonia\Resources.Inputs.cache
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.GeneratedMSBuildEditorConfig.editorconfig
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.AssemblyInfoInputs.cache
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.AssemblyInfo.cs
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.csproj.CoreCompileInputs.cache
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.sourcelink.json
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.dll
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\refint\gui.dll
+F:\home\maple\git\crossout_resource_calc\GUI\obj\Debug\net10.0\gui.pdb
