@@ -3,9 +3,12 @@ using CrossPlatformDrawer;
 using CrossPlatformDrawer.Shapes;
 using SkiaSharp;
 using System;
+using System.Collections;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Runtime.CompilerServices;
 
 namespace CrossoutCalc
 {
@@ -13,7 +16,7 @@ namespace CrossoutCalc
 	{
 		static void Main(string[] args)
 		{
-			CPDrawer drawer = new CPDrawer(400, 400, false);
+			CPDrawer drawer = new CPDrawer(400, 400, false, default);
 			int topbar_height = 50;
 			drawer.BackgroundColor = SKColors.White;
 			Topbar(drawer, topbar_height); // Draw the top bar with categories
@@ -100,17 +103,13 @@ namespace CrossoutCalc
 		static void mouse_root_cat(CPDrawer drawer, string[] Root_categories, bool[] Root_categories_selected)
 		{
 			drawer.MouseLeftClick += (point, draer) =>
-			{
-				Console.WriteLine($"pos: {point.X}, {point.Y}");
-				
+			{				
 				if(point.X >= 5 && point.X <= 245 && point.Y >= 5 && point.Y <= 45)
 				{	
 					for (int i = 0; i < Root_categories.Length; i++)
 					{
 						if(point.X >= 5 + (50 * i) && point.X <= 5 + (50 * i) + 40 && point.Y >= 5 && point.Y <= 45)
 						{
-							Console.WriteLine($"{5+50*i}, {point.X}");
-							Console.WriteLine($"{Root_categories[i]}");
 							Root_categories_selected[i] = true;
 							drawer.AddRectangle(5+(50*i), 5, 40, 40, SKColors.Red);
 						} else {
@@ -123,17 +122,77 @@ namespace CrossoutCalc
 		}
 		static void Draw(CPDrawer drawer)
 		{
-			
+			// int x, y;
+			// for (int i = 0; i < strings.Length; i++)
+			// {
+			// 	switch (strings[i])
+			// 	{
+			// 		case strings[i] when strings[i].StartsWith("class="):
+			// 			switch (strings[i].Substring(6))
+			// 			{
+			// 				case "common":
+								
+			// 				case "rare":
+			// 					drawer.AddText("Rare Weapon", 10, 10, 20, SKColors.Black);
+			// 					break;
+			// 				case "special":
+
+			// 					break;
+			// 				case "epic":
+			// 					drawer.AddText("Epic Weapon", 10, 10, 20, SKColors.Black);
+			// 					break;
+			// 				case "legendary":
+			// 					drawer.AddText("Legendary Weapon", 10, 10, 20, SKColors.Black);
+			// 					break;
+			// 				case "reclik":
+			// 					break;
+			// 			}
+			// 			break;
+			// 		default:
+			// 			// Handle other cases
+			// 			break;
+			// 	}
+			// }
 		}
 
 		static void DrawItem(CPDrawer drawer)
 		{
-			string[] items = Directory.GetFiles("../Items/");
-			for (int i = 0; i < items.Length; i++)
-            {
-				Console.WriteLine(items[i]);
-            }
-            
+
+			string[] item = Getfiles();
+			string root = Directory.GetParent(Directory.GetCurrentDirectory()).ToString();
+			string root_p = root + "/images";
+            for (int i = 0; i < item.Length; i++)
+			{
+				string[] s = File.ReadAllLines(item[i]);
+				Console.WriteLine(item[i]);
+				Console.WriteLine();
+				// Console.WriteLine(item[i].Remove(Math.Abs()));
+				for (int a = 0; a < s.Length; a++)
+				{
+					if(s[a].StartsWith("class="))
+					{
+						s[a] = s[a][6..];
+						Console.WriteLine(s[a]);
+						switch (s[a])
+						{
+							case "common":
+								// drawer.AddImage(());
+								break;
+							default:
+								break;
+						}
+					}
+				}
+			}
+			
+			static string[] Getfiles()
+			{
+				string item = Directory.GetParent(Directory.GetCurrentDirectory()).ToString();
+				item = item + "/item";
+				string[] files = Directory.GetFiles(item, "*.txt");
+				
+				return files;
+			}
         }
 	}
 }
