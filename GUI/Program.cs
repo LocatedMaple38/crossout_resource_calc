@@ -10,30 +10,30 @@ using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-namespace CrossoutCalc
+namespace GUI
 {
 	class Program
 	{
-		static void Main(string[] args)
+		static void Main()
 		{
-			CPDrawer drawer = new CPDrawer(400, 400, false, default);
+			CPDrawer drawer = new(400, 400, false, default);
 			int topbar_height = 50;
 			drawer.BackgroundColor = SKColors.White;
 			Topbar(drawer, topbar_height); // Draw the top bar with categories
-			rareaty(topbar_height, drawer); // Draw the rarity sections
+			Rareaty(topbar_height, drawer); // Draw the rarity sections
 			Console.ReadLine();
 
 		}
 
 		static void Topbar(CPDrawer drawer, int topbar_height)
 		{
-			string[] Root_categories = { "weapons", "movement", "hardwaer", "cabin", "cart"};
+			string[] Root_categories = ["weapons", "movement", "hardwaer", "cabin", "cart"];
 			bool[] Root_categories_selected = new bool[Root_categories.Length];
 			Root_categories_selected[0] = true; // Default selection for the first category
 			
-			string[] weapons = {"machinegun", "shotgun", "autocannon", "cannon", "rocket", "Grenade Launcher", "Energy Weapon", "Crossbow", "Melee Weapon", "Flame Weapon", "Cryogenic Weapon", "Minelayers", "Disk Launchers", "Drones", "Uncategorized Weapons"};
+			string[] weapons = ["machinegun", "shotgun", "autocannon", "cannon", "rocket", "Grenade Launcher", "Energy Weapon", "Crossbow", "Melee Weapon", "Flame Weapon", "Cryogenic Weapon", "Minelayers", "Disk Launchers", "Drones", "Uncategorized Weapons"];
 			
-			mouse_root_cat(drawer, Root_categories, Root_categories_selected);
+			Mouse_root_cat(drawer, Root_categories, Root_categories_selected);
 
 			CRectangle[] rec = new CRectangle[Root_categories.Length];
 			var TopbarGroup = drawer.AddGroup(0, 0);
@@ -56,7 +56,7 @@ namespace CrossoutCalc
 			{
 				case bool[] selected when selected[0] == true:
 					drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height * 2, SKColors.LightGray);
-					DrawItem(drawer);
+					DrawItem(drawer, weapons, topbar_height);
 					for (int i = 0; i < weapons.Length; i++)
 					{
 						drawer.AddText(weapons[i], 10, i * (100 + weapons[i].Length), topbar_height * 2, SKColors.Black);
@@ -87,11 +87,11 @@ namespace CrossoutCalc
 			return;
 		}
 
-		static void rareaty(int topbar_height, CPDrawer drawer)
+		static void Rareaty(int topbar_height, CPDrawer drawer)
 		{
 			CRectangle[] rec = new CRectangle[5];
 			var rareatyGroup = drawer.AddGroup(0, topbar_height);
-			string[] color_rgb = {"#ffffff", "#0066cc", "#32cac8", "#b900ff", "#ff6600", "#f74120"};
+			string[] color_rgb = ["#ffffff", "#0066cc", "#32cac8", "#b900ff", "#ff6600", "#f74120"];
 			for (int i = 0; i < rec.Length; i++){
 				rec[i] = new CRectangle(0, topbar_height*(1+i), drawer.Width, topbar_height, SKColor.Parse(color_rgb[i]));
 				rareatyGroup.Add(rec[i]);
@@ -100,7 +100,7 @@ namespace CrossoutCalc
 			return;
 		}
 
-		static void mouse_root_cat(CPDrawer drawer, string[] Root_categories, bool[] Root_categories_selected)
+		static void Mouse_root_cat(CPDrawer drawer, string[] Root_categories, bool[] Root_categories_selected)
 		{
 			drawer.MouseLeftClick += (point, draer) =>
 			{				
@@ -120,55 +120,55 @@ namespace CrossoutCalc
 			};
 			drawer.Render();
 		}
-		static void Draw(CPDrawer drawer)
+		//static void Draw(CPDrawer drawer)
+		//{
+		//	int x, y;
+		//	for (int i = 0; i < strings.Length; i++)
+		//	{
+		//		switch (strings[i])
+		//		{
+		//			case strings[i] when strings[i].StartsWith("class="):
+		//				switch (strings[i].Substring(6))
+		//				{
+		//					case "common":
+
+		//					case "rare":
+		//						drawer.AddText("Rare Weapon", 10, 10, 20, SKColors.Black);
+		//						break;
+		//					case "special":
+
+		//						break;
+		//					case "epic":
+		//						drawer.AddText("Epic Weapon", 10, 10, 20, SKColors.Black);
+		//						break;
+		//					case "legendary":
+		//						drawer.AddText("Legendary Weapon", 10, 10, 20, SKColors.Black);
+		//						break;
+		//					case "reclik":
+		//						break;
+		//				}
+		//				break;
+		//			default:
+		//				// Handle other cases
+		//				break;
+		//		}
+		//	}
+		//}
+
+		static void DrawItem(CPDrawer drawer, string[] weapons, int topbar_height)
 		{
-			// int x, y;
-			// for (int i = 0; i < strings.Length; i++)
-			// {
-			// 	switch (strings[i])
-			// 	{
-			// 		case strings[i] when strings[i].StartsWith("class="):
-			// 			switch (strings[i].Substring(6))
-			// 			{
-			// 				case "common":
-								
-			// 				case "rare":
-			// 					drawer.AddText("Rare Weapon", 10, 10, 20, SKColors.Black);
-			// 					break;
-			// 				case "special":
 
-			// 					break;
-			// 				case "epic":
-			// 					drawer.AddText("Epic Weapon", 10, 10, 20, SKColors.Black);
-			// 					break;
-			// 				case "legendary":
-			// 					drawer.AddText("Legendary Weapon", 10, 10, 20, SKColors.Black);
-			// 					break;
-			// 				case "reclik":
-			// 					break;
-			// 			}
-			// 			break;
-			// 		default:
-			// 			// Handle other cases
-			// 			break;
-			// 	}
-			// }
-		}
+            string[] files = Directory.GetFiles($"{Directory.GetParent(Directory.GetCurrentDirectory())}/item/", "*.txt");
 
-		static void DrawItem(CPDrawer drawer)
-		{
-
-			string[] item = Getfiles();
-			string root = Directory.GetParent(Directory.GetCurrentDirectory()).ToString();
-			string root_p = root + "/images";
-            for (int i = 0; i < item.Length; i++)
+            for (int i = 0; i < files.Length; i++)
 			{
-				string[] s = File.ReadAllLines(item[i]);
-				Console.WriteLine(item[i]);
-				Console.WriteLine();
-				// Console.WriteLine(item[i].Remove(Math.Abs()));
+				int x = 0, y = 0;
+                string[] s = File.ReadAllLines(files[i]);
+				Console.WriteLine(files[i]);
+				Console.WriteLine(Path.GetFileNameWithoutExtension(files[i]));
 				for (int a = 0; a < s.Length; a++)
 				{
+
 					if(s[a].StartsWith("class="))
 					{
 						s[a] = s[a][6..];
@@ -176,23 +176,28 @@ namespace CrossoutCalc
 						switch (s[a])
 						{
 							case "common":
-								// drawer.AddImage(());
-								break;
+								y = topbar_height * 2;
+                                break;
 							default:
 								break;
 						}
 					}
-				}
-			}
-			
-			static string[] Getfiles()
-			{
-				string item = Directory.GetParent(Directory.GetCurrentDirectory()).ToString();
-				item = item + "/item";
-				string[] files = Directory.GetFiles(item, "*.txt");
-				
-				return files;
+					else if (s[a].StartsWith("cat sub="))
+					{
+                        s[a] = s[a][6..];
+                        Console.WriteLine(s[a]);
+                        switch (s[a])
+                        {
+                            case "cannon":
+								x = 3 * (100 + weapons[3].Length);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory())}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
+                }
 			}
         }
-	}
+    }
 }
