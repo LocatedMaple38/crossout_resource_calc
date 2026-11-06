@@ -131,11 +131,6 @@ namespace GUI
 		//			case strings[i] when strings[i].StartsWith("class="):
 		//				switch (strings[i].Substring(6))
 		//				{
-		//					case "common":
-
-		//					case "rare":
-		//						drawer.AddText("Rare Weapon", 10, 10, 20, SKColors.Black);
-		//						break;
 		//					case "special":
 
 		//						break;
@@ -145,7 +140,7 @@ namespace GUI
 		//					case "legendary":
 		//						drawer.AddText("Legendary Weapon", 10, 10, 20, SKColors.Black);
 		//						break;
-		//					case "reclik":
+		//					case "reclic":
 		//						break;
 		//				}
 		//				break;
@@ -159,8 +154,8 @@ namespace GUI
 		static void DrawItem(CPDrawer drawer, string[] weapons, int topbar_height)
 		{
 
-            string item = $"{Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.Parent}/item";
-			Console.WriteLine(Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.Parent);
+            string item = $"{Directory.GetParent(Directory.GetCurrentDirectory())}/item";
+			Console.WriteLine(item);
 			
 			string[] files = Directory.GetFiles(item, "*.txt");
             for (int i = 0; i < files.Length; i++)
@@ -171,9 +166,9 @@ namespace GUI
 				Console.WriteLine(Path.GetFileNameWithoutExtension(files[i]));
 				for (int a = 0; a < s.Length; a++)
 				{
-
 					if(s[a].StartsWith("class="))
 					{
+						Console.WriteLine(s[a]);
 						s[a] = s[a][6..];
 						Console.WriteLine(s[a]);
 						switch (s[a])
@@ -181,24 +176,40 @@ namespace GUI
 							case "common":
 								y = topbar_height * 2;
                                 break;
+							case "rare":
+								y = topbar_height * 3;
+								break;
+							case "special":
+								y = topbar_height * 4;
+								break;
+							case "epic":
+								y = topbar_height * 5;
+								break;
+							case "legendary":
+								y = topbar_height * 6;
+								break;
+							case "relic":
+								y = topbar_height * 7;
+								break;
 							default:
+								y = 600;
 								break;
 						}
 					}
-					else if (s[a].StartsWith("cat sub="))
+					else if (s[a].StartsWith("cat="))
 					{
-                        s[a] = s[a][6..];
+						s[a] = s[a][4..];
+						for (int g = 0; g < weapons.Length; x++)
+						{
+							if(s[a] == weapons[g])
+							{
+								x = g * (100 + weapons[g].Length);
+							}
+						}
+                        
                         Console.WriteLine(s[a]);
-                        switch (s[a])
-                        {
-                            case "cannon":
-								x = 3 * (100 + weapons[3].Length);
-                                break;
-                            default:
-                                break;
-                        }
                     }
-                    drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.Parent}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
+                    drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory())}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
 
                 }
 			}

@@ -1,6 +1,0 @@
-copper=100
-scrap=50
-wires=100
-plastic=50
-add=rare/Scavengers/Large_wheel.txt, 2
-add=rare/Engineers/Balloon_tyer.txt, 2

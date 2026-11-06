@@ -1,4 +1,0 @@
-copper=130
-scrap=650
-add=common/Engineers/Avenger_57mm.txt, 1
-add=common/Engineers/Fule_barrel.txt, 1

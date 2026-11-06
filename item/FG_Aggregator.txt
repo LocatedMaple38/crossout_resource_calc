@@ -1,4 +1,0 @@
-copper=130
-scrap=650
-add=common/Engineers/Toughile.txt. 1
-add=common/Engineers/Lupora.txt, 1

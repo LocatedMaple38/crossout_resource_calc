@@ -1,4 +1,0 @@
-copper=130
-scrap=650
-add=common/Engineers/Fuel_barrel.txt, 1
-add=common/Engineers/Docker.txt, 1

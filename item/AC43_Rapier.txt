@@ -1,4 +1,0 @@
-copper=130
-scrap=650
-add=common/Engineers/LM-54_Cord.txt, 1
-add=common/Engineers/B-1_Aviator.txt, 1

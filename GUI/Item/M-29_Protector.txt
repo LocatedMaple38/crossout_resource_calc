@@ -1,0 +1,5 @@
+scrap=100
+copper=150
+plastic=100
+wire=200
+coin=15

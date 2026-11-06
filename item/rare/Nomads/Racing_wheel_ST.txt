@@ -1,4 +1,0 @@
-copper=130
-scrap=600
-add=common/Engineers/Medium_wheel_ST.txt, 1
-add=common/Engineers/Small_wheel_ST.txt, 1

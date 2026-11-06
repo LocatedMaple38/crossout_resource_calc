@@ -1,3 +1,0 @@
-copper=400
-scrap=400
-add=common/Engineers/Medium_wheel_ST.txt, 2

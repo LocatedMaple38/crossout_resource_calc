@@ -1,6 +1,0 @@
-copper=100
-scrap=50
-wires=100
-plastic=50
-add=rare/Nomads/Racing_wheel_ST.txt, 2
-add=rare/Engineers/R-2_Chill.txt, 1

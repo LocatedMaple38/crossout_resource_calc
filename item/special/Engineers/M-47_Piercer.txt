@@ -1,6 +1,0 @@
-copper=100
-scrap=250
-Wires=100
-plastic=50
-add=common/Nomads/Vector.txt, 1
-add=common/Lunatics/Big_G.txt, 1

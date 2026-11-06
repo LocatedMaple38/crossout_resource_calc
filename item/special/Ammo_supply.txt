@@ -1,6 +1,0 @@
-copper=100
-scrap=50
-wires=100
-plastic=50
-add=rare/Engineers/Ammo_reserve.txt, 1
-add=rare/Scavengers/Judge_76mm.txt, 1

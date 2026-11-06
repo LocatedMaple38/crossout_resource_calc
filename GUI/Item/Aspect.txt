@@ -1,0 +1,11 @@
+scrap=100
+copper=750
+batt=750
+elec=750
+coin=75
+add=Spectre-2.txt, 2
+add=Small_track.txt, 4
+add=RD-2_Keen.txt, 1
+fac=Nomads
+class=legendary
+cat=Machine Guns

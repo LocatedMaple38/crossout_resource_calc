@@ -1,4 +1,0 @@
-copper=130
-scrap=700
-add=common/Engineers/B-1_Aviator.txt, 1
-add=common/Engineers/Avenger_57mm.txt, 1

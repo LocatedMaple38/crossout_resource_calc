@@ -1,6 +1,0 @@
-copper=200
-scrap=200
-wires=100
-plastic=30
-add=rare/Engineers/CR-1_Segull.txt, 1
-add=rare/Scavengers/Borer.txt. 1

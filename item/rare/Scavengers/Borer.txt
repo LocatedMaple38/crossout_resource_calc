@@ -1,4 +1,0 @@
-copper=130
-scrap=650
-add=common/Engineers/Car_jack.txt, 1
-add=common/Engineers/R-1_Breeze.txt, 1

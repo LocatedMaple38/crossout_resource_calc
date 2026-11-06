@@ -1,6 +1,0 @@
-coppe100
-scrap=50
-wires=100
-plastic=50
-add=rare/Scavengers/DT_Cobra.txt, 1
-add=rare/Engineers/R-2_Chill.txt, 1
