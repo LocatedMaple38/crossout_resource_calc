@@ -6,9 +6,11 @@ using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Security;
 
 namespace GUI
 {
@@ -151,31 +153,89 @@ namespace GUI
 		//	}
 		//}
 
-		static void DrawItem(CPDrawer drawer, string[] weapons, int topbar_height)
+		static void DrawItem(CPDrawer drawer, string[] cat_sub, int topbar_height)
 		{
-
-            string item = $"{Directory.GetParent(Directory.GetCurrentDirectory())}/item";
+			string? item = null;
+			if(OperatingSystem.IsWindows())
+			{
+				try
+				{
+					item = $"{Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent}\\item";
+				}
+				catch(SecurityException)
+				{
+					Debug.WriteLine("unable to acsess folder", "Security");
+                    throw;
+				}
+				catch(UnauthorizedAccessException)
+				{
+                    Debug.WriteLine("unable to acsess folder", "Security");
+                    throw;
+                }
+				catch(NotSupportedException)
+				{
+                    Debug.WriteLine("unable to acsess folder", "NotSupported");
+                    throw;
+                }
+				catch(DirectoryNotFoundException)
+				{
+                    Debug.WriteLine("unable to acsess folder", "DirectoryNotFound");
+                    throw;
+                }
+				catch (ArgumentNullException)
+				{
+                    Debug.WriteLine("unable to acsess folder", "null");
+                    throw;
+                }
+				catch (Exception)
+				{
+                    Debug.WriteLine("dont know i tride to find a file", "idk win");
+                    throw;
+                }
+            }
+			else if (OperatingSystem.IsLinux())
+			{
+				try
+				{
+                    item = $"{Directory.GetCurrentDirectory()}/item";
+                }
+				catch (UnauthorizedAccessException)
+				{
+                    Debug.WriteLine("unable to acsess folder", "Security");
+                    throw;
+                }
+				catch (Exception)
+				{
+                    Debug.WriteLine("dont know i tride to find a file", "idk linux");
+                    throw;
+				}
+				
+			}
+			else if (item == null)
+			{
+                Debug.WriteLine("cant find items", "DisallowNull");
+				return;
+            }
 			Console.WriteLine(item);
-			
+
 			string[] files = Directory.GetFiles(item, "*.txt");
-            for (int i = 0; i < files.Length; i++)
+			for (int i = 0; i < files.Length; i++)
 			{
 				int x = 0, y = 0;
-                string[] s = File.ReadAllLines(files[i]);
+				string[] s = File.ReadAllLines(files[i]);
 				Console.WriteLine(files[i]);
 				Console.WriteLine(Path.GetFileNameWithoutExtension(files[i]));
 				for (int a = 0; a < s.Length; a++)
 				{
-					if(s[a].StartsWith("class="))
+					if (s[a].StartsWith("class="))
 					{
-						Console.WriteLine(s[a]);
 						s[a] = s[a][6..];
 						Console.WriteLine(s[a]);
 						switch (s[a])
 						{
 							case "common":
 								y = topbar_height * 2;
-                                break;
+								break;
 							case "rare":
 								y = topbar_height * 3;
 								break;
@@ -192,27 +252,37 @@ namespace GUI
 								y = topbar_height * 7;
 								break;
 							default:
-								y = 600;
+								y = default;
 								break;
 						}
 					}
 					else if (s[a].StartsWith("cat="))
 					{
-						s[a] = s[a][4..];
-						for (int g = 0; g < weapons.Length; x++)
+						try
 						{
-							if(s[a] == weapons[g])
-							{
-								x = g * (100 + weapons[g].Length);
-							}
+							s[a] = s[a][4..];
 						}
-                        
-                        Console.WriteLine(s[a]);
-                    }
-                    drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory())}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
+						catch (ArgumentOutOfRangeException)
+						{
+							Debug.WriteLine("cat asign failure");
 
-                }
+						}
+						for (int g = 0; g < cat_sub.Length; g++)
+						{
+							if (s[a] == cat_sub[g])
+							{
+								x = g * (100 + cat_sub[g].Length);
+                                Console.WriteLine(s[a]);
+                            }
+
+						}
+					}
+					if (y != 0 && x != 0)
+					{
+						drawer.AddImage($"{Directory.GetParent(Directory.GetCurrentDirectory())}/images/{Path.GetFileNameWithoutExtension(files[i])}.png", x, y, topbar_height, topbar_height);
+					}
+				}
 			}
-        }
+		}
     }
 }

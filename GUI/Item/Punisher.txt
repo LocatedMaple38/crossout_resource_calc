@@ -5,5 +5,5 @@ ore=600
 add=Aspect.txt, 1
 add=Cyclone.txt, 1
 cat=Machine Guns
-fac=Enfineers
+fac=Engineers
 class=relic

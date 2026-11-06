@@ -1,5 +1,5 @@
 copper=6
 scrap=30
 class=common
-cat=Machine Gun
+cat=Machine Guns
 fac=Engineers
