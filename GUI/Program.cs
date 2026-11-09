@@ -117,9 +117,17 @@ namespace GUI
 			};
 
 			string[] root_categories = [.. categories.Keys];
-			string selected_category = "weapons"; 
+			string selected_category = "weapons";
 
-			void RenderSelectedCategoryContent()
+            drawer.AddRectangle(0, 0, drawer.Width, topbar_height, SKColors.LightGray);
+            for (int i = 0; i < root_categories.Length; i++)
+            {
+                SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
+                drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
+            }
+            RenderSelectedCategoryContent();
+
+            void RenderSelectedCategoryContent()
 			{
 				if (!categories.TryGetValue(selected_category, out string[]? activeSubcategories) || activeSubcategories == null) return;
 
@@ -171,13 +179,16 @@ namespace GUI
 
 					if (selectionChanged)
 					{
-						drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
-						for (int i = 0; i < root_categories.Length; i++)
-						{
-							SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
-							drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
-						}
 						
+						void Topbar_render(CPDrawer drawer, int topbar_height, string[] root_categories)
+						{
+							drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
+							for (int i = 0; i < root_categories.Length; i++)
+							{
+								SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
+								drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
+							}
+						}
 						RenderSelectedCategoryContent();
 					}
 				}
@@ -187,31 +198,24 @@ namespace GUI
 			{
 				int scrollSpeed = 30;
 				
-				drwr.KeyboardEvent += (isDown, key, kdrwr) =>
+				
+				if (selected_category != "cart")
 				{
-					if (isDown && key == "Shift")
-					{
-						scrollOffsetX = Math.Clamp(scrollOffsetX - (Convert.ToInt32(delta) * scrollSpeed), 0, maxScrollX);
-					}
-					else
-					{
-						scrollOffsetY = Math.Clamp(scrollOffsetY - (Convert.ToInt32(delta) * scrollSpeed), 0, maxScrollY);
-					}
-				};
+					scrollOffsetX = Math.Clamp(scrollOffsetX - (Convert.ToInt32(delta) * scrollSpeed), 0, maxScrollX);
+				}
+				else
+				{
+					scrollOffsetY = Math.Clamp(scrollOffsetY - (Convert.ToInt32(delta) * scrollSpeed), 0, maxScrollY);
+				}
 
 				drwr.Clear();
 				Rarity(topbar_height, drwr);
 				RenderSelectedCategoryContent();
 			};
+            
+            
 
-			drawer.AddRectangle(0, 0, drawer.Width, topbar_height, SKColors.LightGray);
-			for (int i = 0; i < root_categories.Length; i++)
-			{
-				SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
-				drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
-			}
-			RenderSelectedCategoryContent();
-		}
+        }
 
 		static void Rarity(int topbar_height, CPDrawer drawer)
 		{
