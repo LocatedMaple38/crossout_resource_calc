@@ -1,0 +1,12 @@
+scrap=30
+copper=6
+fac=Engineers
+class=common
+cat=Shotgun
+ammo=180
+mass=68
+energy=5
+acc=20
+range=18
+fire=80
+hit=33
