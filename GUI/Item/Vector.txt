@@ -3,6 +3,6 @@ scrap=650
 coin=3
 add=LM-54_Chord.txt, 1
 add=Car_jack.txt, 1
-cat=Machine Guns
+cat=Machine gun
 fac=Nomad
 class=rare

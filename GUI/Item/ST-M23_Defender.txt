@@ -5,4 +5,4 @@ add=LM-45_Chord.txt, 1
 add=R-1_Breze.txt, 1
 class=rare
 fac=Nomads
-cat=Machine Guns
+cat=Machine gun

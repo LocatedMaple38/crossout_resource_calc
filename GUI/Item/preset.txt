@@ -1,0 +1,17 @@
+scrap=
+copper=
+wire=
+plastic=
+ore=
+coin=
+fac=
+add=
+class=
+cat=
+ammo=
+mass=
+energy=
+acc=
+range=
+fire=
+hit=

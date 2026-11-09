@@ -1,0 +1,11 @@
+scrap=100
+wire=200
+plastic=100
+copper=150
+coin=15
+add=Prosecutor_76mm.txt, 1
+add=Jawbreaker, 1
+add=APC_wheel, 2
+class=epic
+fac=Steppenwolft
+cat=Machine gun

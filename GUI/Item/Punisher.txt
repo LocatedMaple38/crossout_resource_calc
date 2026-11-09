@@ -4,6 +4,6 @@ copper=1000
 ore=600
 add=Aspect.txt, 1
 add=Cyclone.txt, 1
-cat=Machine Guns
+cat=Machine gun
 fac=Engineers
 class=relic

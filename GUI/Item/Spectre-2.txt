@@ -6,6 +6,6 @@ coin=15
 add=AD-13_Hawk.txt, 1
 add=Sinus-0.txt, 1
 add=Maxwell.txt, 1
-cat=Machine Guns
+cat=Machine gun
 fac=Nomads
 class=epic
