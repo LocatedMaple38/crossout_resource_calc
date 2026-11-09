@@ -6,12 +6,12 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "gui/1.0.0": {
+      "GUI/1.0.0": {
         "dependencies": {
           "CrossPlatformDrawer": "1.4.1"
         },
         "runtime": {
-          "gui.dll": {}
+          "GUI.dll": {}
         }
       },
       "Avalonia/11.3.17": {
@@ -71,17 +71,17 @@
           "runtimes/win-arm64/native/av_libglesv2.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "2.1.25606.0"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/win-x64/native/av_libglesv2.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "2.1.25606.0"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/win-x86/native/av_libglesv2.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "2.1.25606.0"
+            "fileVersion": "0.0.0.0"
           }
         }
       },
@@ -382,7 +382,7 @@
     }
   },
   "libraries": {
-    "gui/1.0.0": {
+    "GUI/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
