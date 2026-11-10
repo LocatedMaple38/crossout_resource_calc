@@ -185,8 +185,9 @@ namespace GUI
 
                     if (selectionChanged)
                     {
+                        scrollOffsetX = 0;
+                        scrollOffsetY = 0;
 
-                        
                         drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
                         for (int i = 0; i < root_categories.Length; i++)
                         {
