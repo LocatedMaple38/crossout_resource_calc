@@ -3,9 +3,9 @@ copper-750
 batt=750
 elec=750
 coin=75
-add=MG13_Equalizer, 2
-add=Gasgen, 1
-add=RT_Anaconda, 2
+add=MG13_Equalizer.txt, 2
+add=Gasgen.txt, 1
+add=RT_Anaconda.txt, 2
 fac=Nomads
 class=Legendary
 cat=Machine gun

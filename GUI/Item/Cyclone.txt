@@ -1,0 +1,10 @@
+class=legendary
+cat=Autocannon
+scrap=100
+batt=750
+ele=750
+copper=750
+coin=75
+add=Caucasus.txt, 2
+add=Oppressor.txt,2
+add=Hardened_track.txt,2
