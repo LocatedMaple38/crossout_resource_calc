@@ -325,6 +325,7 @@ namespace GUI
                             }
                             break;
                         case "ammo": currentItem.Ammo = int.TryParse(val, out int am) ? am : 0; break;
+			//case "batt": currentItem.Battery = int.TryParse(val, out int batt) ? batt : 0; break;
                         case "mass": currentItem.Mass = int.TryParse(val, out int mas) ? mas : 0; break;
                         case "energy": currentItem.Energy = int.TryParse(val, out int en) ? en : 0; break;
                         case "acc": currentItem.Acc = int.TryParse(val, out int ac) ? ac : 0; break;
