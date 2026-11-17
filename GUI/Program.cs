@@ -60,7 +60,7 @@ namespace GUI
             public int Ore { get; set; }
             public int Coin { get; set; }
 
-            // Item Specifications / Stats
+            // Item Sp[]ecifications / Stats
             public string Fac { get; set; } = "";
             public int Add { get; set; }
             public int Ammo { get; set; }
@@ -84,11 +84,15 @@ namespace GUI
             CPDrawer drawer = new(400, 400, false, default);
             int topbar_height = 50;
             drawer.BackgroundColor = SKColors.White;
+            // PopItems(drawer, topbar_height);
             Rarity(topbar_height, drawer);
             Topbar(drawer, topbar_height);
 
             Console.ReadLine();
         }
+
+            
+        // static void PopItems(drawer, topbar_height);
 
         static void Topbar(CPDrawer drawer, int topbar_height)
         {
@@ -96,7 +100,7 @@ namespace GUI
             {
                 {
                     "weapons",
-                    ["Machine gun", "shotgun", "autocannon", "cannon", "rocket", "Grenade Launcher", "Energy Weapon", "Crossbow", "Melee Weapon", "Flame Weapon", "Cryogenic Weapon", "Minelayers", "Disk Launchers", "Drones", "Uncategorized Weapons"]
+                    ["Machine gun", "Shotgun", "Autocannon", "Cannon", "Rocket", "Grenade Launcher", "Energy Weapon", "Crossbow", "Melee Weapon", "Flame Weapon", "Cryogenic Weapon", "Minelayers", "Disk Launchers", "Drones", "Uncategorized Weapons"]
                 },
                 {
                     "movement",
@@ -129,6 +133,8 @@ namespace GUI
 
             void RenderSelectedCategoryContent()
             {
+                scrollOffsetX = ((scrollOffsetX < 0) ? 0 : scrollOffsetX);
+
                 if (!categories.TryGetValue(selected_category, out string[]? activeSubcategories) || activeSubcategories == null) return;
 
                 Rarity(topbar_height, drawer);
@@ -138,7 +144,6 @@ namespace GUI
                     SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
                     drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
                 }
-                // Correctly grab full layout bounds out of DrawItem
                 LayoutBounds bounds = DrawItem(drawer, activeSubcategories, topbar_height);
                 int[] max_item_counts = bounds.MaxItemCounts;
 
@@ -162,12 +167,13 @@ namespace GUI
                     drawer.AddText(activeSubcategories[i], 12, currentXMarker - scrollOffsetX, (topbar_height * 2) - 15, SKColors.Black);
                     currentXMarker += totalAllocatedColumnWidth;
                 }
-                Console.WriteLine(scrollOffsetX);
+                // Console.WriteLine(scrollOffsetX);
                 drawer.Render();
             }
 
             drawer.MouseLeftClick += (point, drwr) =>
             {
+                Console.WriteLine($"x: {point.X}, y: {point.Y}");
                 if (point.Y >= 5 && point.Y <= 45)
                 {
                     bool selectionChanged = false;
@@ -259,7 +265,7 @@ namespace GUI
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"Unable to access folder: {ex.Message}");
+                    Debug.WriteLine($"Unable to access folder: {ex.Message}", "Permisions");
                     throw;
                 }
             }
@@ -271,7 +277,7 @@ namespace GUI
                 }
                 catch (Exception ex)
                 {
-                    Debug.WriteLine($"Unable to access folder: {ex.Message}");
+                    Debug.WriteLine($"Unable to access folder: {ex.Message}", "Permisions");
                     throw;
                 }
             }
@@ -284,12 +290,12 @@ namespace GUI
 
             List<string> files = new(Directory.GetFiles(item, "*.txt"));
             files.RemoveAll(file => string.Equals(Path.GetFileNameWithoutExtension(file), "preset", StringComparison.OrdinalIgnoreCase));
-
+            
             for (int i = 0; i < files.Count; i++)
             {
+                
                 ItemData currentItem = new() { Name = Path.GetFileNameWithoutExtension(files[i]) };
                 string[] lines = File.ReadAllLines(files[i]);
-
                 foreach (string line in lines)
                 {
                     if (string.IsNullOrWhiteSpace(line) || !line.Contains('=')) continue;
@@ -325,7 +331,7 @@ namespace GUI
                             }
                             break;
                         case "ammo": currentItem.Ammo = int.TryParse(val, out int am) ? am : 0; break;
-			//case "batt": currentItem.Battery = int.TryParse(val, out int batt) ? batt : 0; break;
+			            //case "batt": currentItem.Battery = int.TryParse(val, out int batt) ? batt : 0; break;
                         case "mass": currentItem.Mass = int.TryParse(val, out int mas) ? mas : 0; break;
                         case "energy": currentItem.Energy = int.TryParse(val, out int en) ? en : 0; break;
                         case "acc": currentItem.Acc = int.TryParse(val, out int ac) ? ac : 0; break;
@@ -362,22 +368,27 @@ namespace GUI
                     {
                         max_item_counts[currentCatIndex] = cat_sub_offset[currentClassIndex, currentCatIndex];
                     }
+                    int textLabelColumnWidth = 120 + (cat_sub[currentCatIndex].Length * 4);
+                    int maxGraphicWidthOccupied = max_item_counts[currentCatIndex] * (topbar_height + 10);
+                    int totalAllocatedColumnWidth = Math.Max(textLabelColumnWidth, maxGraphicWidthOccupied);
+
                     int currentColumnPosition = cat_sub_offset[currentClassIndex, currentCatIndex] - 1;
                     int itemSpacing = topbar_height + 10;
-                    int categoryBaseX = currentCatIndex * (100 + cat_sub[currentCatIndex].Length);
-                    int x = categoryBaseX + (currentColumnPosition * itemSpacing);
+                    int x = currentColumnPosition * itemSpacing + totalAllocatedColumnWidth * ((currentCatIndex > 0) ? 1 : 0);
                     if (x + itemSpacing > maxPixelXReached) maxPixelXReached = x + itemSpacing;
                     if (y + itemSpacing > maxPixelYReached) maxPixelYReached = y + itemSpacing;
                     int scrolledX = x - scrollOffsetX;
                     int scrolledY = y - scrollOffsetY;
-                    string imagePath = Path.Combine(item, "images", $"{currentItem.Name}.png");
+                    string imagePath = Path.Combine(item, "images", $"{Path.GetFileNameWithoutExtension(files[i])}.png");
                     if (File.Exists(imagePath) && scrolledX >= -topbar_height && scrolledX <= drawer.Width && scrolledY >= topbar_height && scrolledY <= drawer.Height)
                     {
                         drawer.AddImage(imagePath, scrolledX, scrolledY, topbar_height, topbar_height);
+                        // Console.WriteLine($"x offset:{x}, item: {currentItem.Name}");
                     }
                 }
                 ItemRegistry[currentItem.Name] = currentItem;
             }
+                        
             return new LayoutBounds
             {
                 MaxItemCounts = max_item_counts,
