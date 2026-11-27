@@ -1,0 +1,11 @@
+scrap=100
+copper=150
+wire=200
+plastic=100
+coin=15
+fac=Lunatics
+add=Mace.txt, 1
+add=Buzzsaw.txt, 1
+add=Boblin.txt, 1
+class=relic
+cat=Shotgun

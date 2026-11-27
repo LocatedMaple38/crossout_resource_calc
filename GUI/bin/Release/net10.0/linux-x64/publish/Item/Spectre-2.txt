@@ -1,0 +1,11 @@
+scrap=100
+copper=150
+plastic=100
+wire=200
+coin=15
+add=AD-13_Hawk.txt, 1
+add=Sinus-0.txt, 1
+add=Maxwell.txt, 1
+cat=Machine gun
+fac=Nomads
+class=epic

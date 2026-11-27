@@ -1,0 +1,10 @@
+class=epic
+cat=Shotgun
+scrap=100
+copper=150
+wire=200
+plastic=100
+coin=15
+add=Goblin.txt, 1
+add=Hardcore.txt, 1
+add=Buzzsaw.txt, 1

@@ -1,0 +1,10 @@
+scrap=
+copper=
+wire=
+plastic=
+ore=
+coin=
+fac=
+add=
+class=
+cat=

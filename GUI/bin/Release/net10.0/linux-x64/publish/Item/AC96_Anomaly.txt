@@ -1,0 +1,9 @@
+class=relic
+cat=Autocannon
+ele=500
+copper=500
+ore=300
+batt=500
+add=Cyclone.txt,2
+add=Nox.txt,1
+add=AC80_Stillwind.txt,1

@@ -1,0 +1,8 @@
+scrap=650
+copper=130
+coin=3
+fac=Lunatics
+add=Lupara.txt, 1
+add=Car_jack.txt, 1
+class=rare
+cat=Shotgun

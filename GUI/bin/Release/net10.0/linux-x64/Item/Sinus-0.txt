@@ -1,0 +1,10 @@
+scrap=50
+copper=100
+wire=100
+plastic=50
+coin=6
+add=Vector.txt, 1
+add=AC43_Repier.txt, 1
+class=special
+fac=Nomads
+cat=Machine gun

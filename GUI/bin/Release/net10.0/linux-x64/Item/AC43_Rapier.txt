@@ -1,0 +1,7 @@
+class=rare
+cat=Autocannon
+scrap=650
+copper=130
+coin=3
+add=LM-54_Chord.txt, 1
+add=B-1_Aviator.txt, 1

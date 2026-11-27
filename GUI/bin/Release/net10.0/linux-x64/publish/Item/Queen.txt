@@ -1,0 +1,9 @@
+cat=Autocannon
+class=legendary
+scrap=100
+ele=750
+copper=750
+batt=750
+add=Raijin.txt,1
+add=Bastion.txt,1
+add=Bootstrap.txt,1

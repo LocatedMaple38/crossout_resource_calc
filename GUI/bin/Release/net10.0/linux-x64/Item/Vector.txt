@@ -1,0 +1,8 @@
+copper=130
+scrap=650
+coin=3
+add=LM-54_Chord.txt, 1
+add=Car_jack.txt, 1
+cat=Machine gun
+fac=Nomad
+class=rare

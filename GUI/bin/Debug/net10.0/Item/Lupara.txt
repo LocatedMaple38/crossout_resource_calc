@@ -1,0 +1,5 @@
+scrap=30
+copper=6
+fac=Engineers
+class=common
+cat=Shotgun

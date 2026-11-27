@@ -1,0 +1,11 @@
+scrap=100
+batt=750
+ele=750
+copper=750
+coin=75
+fac=Lunatics
+add=Thunderbolt.txt, 2
+add=Cheetah.txt, 2
+add=RD-2_Keen.txt, 1
+class=legendary
+cat=Shotgun

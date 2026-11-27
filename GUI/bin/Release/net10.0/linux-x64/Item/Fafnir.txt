@@ -1,0 +1,11 @@
+scrap=100
+copper=150
+wires=200
+plastic=100
+coin=15
+add=Junkbow.txt, 2
+add=ZS-33_Hulk.txt, 1
+fac=Firestarters
+class=epic
+cat=Shotgun
+

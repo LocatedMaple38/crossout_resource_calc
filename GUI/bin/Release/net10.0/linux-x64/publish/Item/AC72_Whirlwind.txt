@@ -1,0 +1,10 @@
+class=epic
+cat=Autocannon
+scrap=100
+copper=150
+wire=200
+plastic=100
+add=AC50_Storm.txt,1
+add=Chameleon.txt,1
+add=Sinus-0.txt,1
+coin=15

@@ -1,0 +1,7 @@
+cat=Shotgun
+class=rare
+scrap=650
+copper=130
+coin=3
+add=Lupara.txt, 1
+add=B-1_Avaitor, 1

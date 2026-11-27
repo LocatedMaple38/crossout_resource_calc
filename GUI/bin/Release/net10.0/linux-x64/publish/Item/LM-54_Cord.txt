@@ -1,0 +1,5 @@
+copper=6
+scrap=30
+class=common
+cat=Machine Guns
+fac=Engineers

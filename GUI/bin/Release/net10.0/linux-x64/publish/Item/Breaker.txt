@@ -1,0 +1,10 @@
+scrap=
+copper=1000
+bat=1000
+ele=1000
+ore=600
+fac=Engineers
+add=Hammerfall.txt, 1
+add=Fortune.txt, 1
+class=relic
+cat=Shotgun

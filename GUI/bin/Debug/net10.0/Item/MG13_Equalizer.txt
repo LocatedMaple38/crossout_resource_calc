@@ -1,0 +1,11 @@
+scrap=100
+copper=150
+plastic=100
+wire=200
+coin=15
+add=Sinus-0.txt, 1
+add=Ampere.txt, 1
+add=AC50_Storm.txt, 1
+class=epic
+fac=Nomads
+cat=Machine gun

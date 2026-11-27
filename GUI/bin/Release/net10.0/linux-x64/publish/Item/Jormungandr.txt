@@ -1,0 +1,8 @@
+class=relic
+cat=Shotgun
+batt=1000
+ele=1000
+copper=1000
+ore=600
+add=Nidhogg.txt, 1
+add=Helios.txt, 1

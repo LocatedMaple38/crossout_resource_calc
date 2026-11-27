@@ -1,0 +1,9 @@
+ore=300
+batt=500
+elec=500
+copper=500
+add=Fin_whale.txt, 2
+add=Narwhal.txt, 2
+class=relic
+fac=Nomads
+cat=Machine gun

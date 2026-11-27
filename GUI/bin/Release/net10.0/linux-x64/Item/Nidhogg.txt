@@ -1,0 +1,11 @@
+scrap=100
+batt=750
+ele=750
+copper=750
+coin=75
+add=Fafnir.txt, 2
+add=Cricket.txt, 2
+add=Bastion.txt, 1
+fac=Firestarters
+class=legendary
+cat=Shotgun

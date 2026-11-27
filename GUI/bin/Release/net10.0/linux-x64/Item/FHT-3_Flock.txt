@@ -1,0 +1,2 @@
+class=reare
+cat=Uncategorized Weapons
