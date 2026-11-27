@@ -70,13 +70,23 @@ namespace GUI
             public int Range { get; set; }
             public int Fire { get; set; }
             public int Hit { get; set; }
-            public List<RecipeComponent> Recipe { get; set; } = new List<RecipeComponent>();
+            public List<RecipeComponent> Recipe { get; set; } = [];
+            public int LocoX { get; set; }
+            public int LocoY { get; set; }
         }
 
         public class RecipeComponent
         {
             public string ItemName { get; set; } = "";
             public int Quantity { get; set; }
+        }
+
+        public class Cart
+        {
+            public string CartName { get; set; } = "Cart";
+            public string[] CartItem { get; set; }
+
+
         }
 
         static void Main()
@@ -132,9 +142,14 @@ namespace GUI
                 scrollOffsetX = (scrollOffsetX < 0) ? 0 : scrollOffsetX;
 
                 if (!categories.TryGetValue(selected_category, out string[]? activeSubcategories) || activeSubcategories == null) return;
-                
-                Rarity(topbar_height, drawer, selected_category.Equals("cart"));
-                
+                if (selected_category == "cart")
+                {
+                    CartGUI(drawer, topbar_height);
+                }
+                else
+                {
+                    Rarity(topbar_height, drawer);
+                }
                 
                 drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
                 for (int i = 0; i < root_categories.Length; i++)
@@ -172,7 +187,7 @@ namespace GUI
             drawer.MouseLeftClick += (point, drwr) =>
             {
                 Console.WriteLine($"x: {point.X}, y: {point.Y}");
-                if (point.Y >= 5 && point.Y <= 45)
+                if (point.Y <= 45)
                 {
                     bool selectionChanged = false;
                     for (int i = 0; i < root_categories.Length; i++)
@@ -186,7 +201,7 @@ namespace GUI
                             selectionChanged = true;
                         }
                     }
-
+                    
                     if (selectionChanged)
                     {
                         scrollOffsetX = 0;
@@ -199,9 +214,17 @@ namespace GUI
                             drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
                         }
                         
-                        RenderSelectedCategoryContent();
+                    }
+
+                }
+                for (int i = 0; i < ItemRegistry.Count; i++)
+                {
+                    if (ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX < point.X && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX > point.X)
+                    {
+                        Console.WriteLine(ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name);
                     }
                 }
+                RenderSelectedCategoryContent();
             };
 
             drawer.MouseScroll += (delta, drwr) =>
@@ -225,23 +248,18 @@ namespace GUI
 
         }
 
-        static void Rarity(int topbar_height, CPDrawer drawer, bool cat)
+        static void Rarity(int topbar_height, CPDrawer drawer)
         {
             CRectangle[] rec = new CRectangle[6]; // Adjusted size to match 6 color options
             var rarityGroup = drawer.AddGroup(0, topbar_height);
             string[] color_rgb = ["#ffffff", "#0066cc", "#32cac8", "#b900ff", "#ff6600", "#f74120"];
-            if(!cat){
-
-                for (int i = 0; i < rec.Length; i++)
-                {
-                    rec[i] = new CRectangle(0, topbar_height * (1 + i), drawer.Width, topbar_height, SKColor.Parse(color_rgb[i]));
-                    rarityGroup.Add(rec[i]);
-                }
-            }
-            else
+            
+            for (int i = 0; i < rec.Length; i++)
             {
-                drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height*7, SKColors.LightGray);
+                rec[i] = new CRectangle(0, topbar_height * (1 + i), drawer.Width, topbar_height, SKColor.Parse(color_rgb[i]));
+                rarityGroup.Add(rec[i]);
             }
+            
             drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height, SKColors.LightGray);
             drawer.Render();
         }
@@ -370,6 +388,8 @@ namespace GUI
                     scrolledX >= -topbar_height && scrolledX <= drawer.Width &&
                     scrolledY >= topbar_height && scrolledY <= drawer.Height)
                 {
+                    entry.Data.LocoX = scrolledX;
+                    entry.Data.LocoY = scrolledY;
                     drawer.AddImage(imagePath, scrolledX, scrolledY, topbar_height, topbar_height);
                 }
             }
@@ -418,6 +438,19 @@ namespace GUI
             }
             visitedPath.Remove(itemName);
             return bill;
+        }
+
+        static void CartGUI(CPDrawer drawer, int topbar_height)
+        {
+            drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height * 7, SKColors.LightGray);
+            
+            drawer.MouseLeftClick += (point, drwr) =>
+            {
+
+
+                
+                //if (data.LocoX < point.X)
+            };
         }
     }
 }
