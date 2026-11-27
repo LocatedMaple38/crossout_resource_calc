@@ -84,8 +84,6 @@ namespace GUI
             CPDrawer drawer = new(400, 400, false, default);
             int topbar_height = 50;
             drawer.BackgroundColor = SKColors.White;
-            // PopItems(drawer, topbar_height);
-            Rarity(topbar_height, drawer);
             Topbar(drawer, topbar_height);
         }
 
@@ -114,7 +112,7 @@ namespace GUI
                 },
                 {
                     "cart",
-                    ["Structural", "Decor"]
+                    ["Item"]
                 }
             };
 
@@ -131,12 +129,13 @@ namespace GUI
 
             void RenderSelectedCategoryContent()
             {
-                Console.WriteLine("hello");
-                scrollOffsetX = ((scrollOffsetX < 0) ? 0 : scrollOffsetX);
+                scrollOffsetX = (scrollOffsetX < 0) ? 0 : scrollOffsetX;
 
                 if (!categories.TryGetValue(selected_category, out string[]? activeSubcategories) || activeSubcategories == null) return;
-
-                Rarity(topbar_height, drawer);
+                
+                Rarity(topbar_height, drawer, selected_category.Equals("cart"));
+                
+                
                 drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
                 for (int i = 0; i < root_categories.Length; i++)
                 {
@@ -226,15 +225,22 @@ namespace GUI
 
         }
 
-        static void Rarity(int topbar_height, CPDrawer drawer)
+        static void Rarity(int topbar_height, CPDrawer drawer, bool cat)
         {
             CRectangle[] rec = new CRectangle[6]; // Adjusted size to match 6 color options
             var rarityGroup = drawer.AddGroup(0, topbar_height);
             string[] color_rgb = ["#ffffff", "#0066cc", "#32cac8", "#b900ff", "#ff6600", "#f74120"];
-            for (int i = 0; i < rec.Length; i++)
+            if(!cat){
+
+                for (int i = 0; i < rec.Length; i++)
+                {
+                    rec[i] = new CRectangle(0, topbar_height * (1 + i), drawer.Width, topbar_height, SKColor.Parse(color_rgb[i]));
+                    rarityGroup.Add(rec[i]);
+                }
+            }
+            else
             {
-                rec[i] = new CRectangle(0, topbar_height * (1 + i) - scrollOffsetY, drawer.Width, topbar_height, SKColor.Parse(color_rgb[i]));
-                rarityGroup.Add(rec[i]);
+                drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height*7, SKColors.LightGray);
             }
             drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height, SKColors.LightGray);
             drawer.Render();
@@ -250,18 +256,7 @@ namespace GUI
 
             string? item = null;
 
-            if (OperatingSystem.IsWindows())
-            {
-                var currentDir = Directory.GetParent(Directory.GetCurrentDirectory());
-                if (currentDir?.Parent?.Parent != null)
-                {
-                    item = Path.Combine(currentDir.Parent.Parent.FullName, "Item");
-                }
-            }
-            else if (OperatingSystem.IsLinux())
-            {
-                item = Path.Combine(Directory.GetCurrentDirectory(), "Item");
-            }
+            item = Path.Combine(AppContext.BaseDirectory, "Item");
 
             if (item == null || !Directory.Exists(item))
             {
