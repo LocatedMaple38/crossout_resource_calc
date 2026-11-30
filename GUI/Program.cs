@@ -59,6 +59,7 @@ namespace GUI
             public int Plastic { get; set; }
             public int Ore { get; set; }
             public int Coin { get; set; }
+            public int Battery { get; set;}
 
             // Item Sp[]ecifications / Stats
             public string Fac { get; set; } = "";
@@ -186,7 +187,8 @@ namespace GUI
 
             drawer.MouseLeftClick += (point, drwr) =>
             {
-                Console.WriteLine($"x: {point.X}, y: {point.Y}");
+                
+                Console.WriteLine($"x: {point.X}, y: {point.Y}", "info");
                 if (point.Y <= 45)
                 {
                     bool selectionChanged = false;
@@ -278,7 +280,7 @@ namespace GUI
 
             if (item == null || !Directory.Exists(item))
             {
-                Debug.WriteLine("Cannot find items directory", "DisallowNull");
+                Trace.WriteLine("Cannot find items directory", "DisallowNull");
                 return new LayoutBounds { MaxItemCounts = max_item_counts, TotalContentWidth = maxPixelXReached, TotalContentHeight = maxPixelYReached };
             }
 
@@ -312,6 +314,7 @@ namespace GUI
                         case "plastic": currentItem.Plastic = int.TryParse(val, out int pla) ? pla : 0; break;
                         case "ore": currentItem.Ore = int.TryParse(val, out int oreg) ? oreg : 0; break;
                         case "coin": currentItem.Coin = int.TryParse(val, out int coi) ? coi : 0; break;
+                        case "batt": currentItem.Battery = int.TryParse(val, out int bat) ? bat : 0; break;
                         case "add":
                             if (val.Contains(','))
                             {
@@ -411,12 +414,12 @@ namespace GUI
             ResourceBill bill = new();
             if (!ItemRegistry.TryGetValue(itemName, out ItemData? item) || item == null)
             {
-                Debug.WriteLine($"Warning: Recipe component '{itemName}' not found in registry.");
+                Trace.WriteLine($"Warning: Recipe component '{itemName}' not found in registry.");
                 return bill;
             }
             if (visitedPath.Contains(itemName))
             {
-                Debug.WriteLine($"CRITICAL RECIPE ERROR: Circular dependency detected on '{itemName}'! Breaking loop to prevent crash.");
+                Trace.WriteLine($"CRITICAL RECIPE ERROR: Circular dependency detected on '{itemName}'! Breaking loop to prevent crash.");
                 return bill;
             }
             visitedPath.Add(itemName);
@@ -448,8 +451,12 @@ namespace GUI
             {
 
 
-                
-                //if (data.LocoX < point.X)
+                for (int i = 0; i < ItemRegistry.Keys.Count; i++)
+                {
+                    // Console.WriteLine(ItemRegistry.Keys.ElementAt(i));
+
+                    
+                }
             };
         }
     }
