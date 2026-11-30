@@ -21,13 +21,17 @@ namespace GUI
     class Program
     {
         // Key: Item file name (e.g. "Vector"), Value: Its parsed stats and resource costs
-        static Dictionary<string, ItemData> ItemRegistry = new(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, ItemData> ItemRegistry = new(StringComparer.OrdinalIgnoreCase);
 
         // Move scrolling variables to class level so both Topbar and DrawItem can see them
         static int scrollOffsetX = 0;
         static int scrollOffsetY = 0;
         static int maxScrollX = 0;
         static int maxScrollY = 0;
+        static readonly int Topbar_height = 50;
+        static readonly CPDrawer Drawer = new(400, 400, false, default);
+
+        static int font_ = 10;
 
         public class ResourceBill
         {
@@ -72,8 +76,8 @@ namespace GUI
             public int Fire { get; set; }
             public int Hit { get; set; }
             public List<RecipeComponent> Recipe { get; set; } = [];
-            public int LocoX { get; set; }
-            public int LocoY { get; set; }
+            public int LocoX { get; set; } = -10000;
+            public int LocoY { get; set; } = -10000;
         }
 
         public class RecipeComponent
@@ -85,23 +89,18 @@ namespace GUI
         public class Cart
         {
             public string CartName { get; set; } = "Cart";
-            public string[] CartItem { get; set; }
+            public string[] CartItem { get; set; } = [""];
 
 
         }
 
         static void Main()
         {
-            CPDrawer drawer = new(400, 400, false, default);
-            int topbar_height = 50;
-            drawer.BackgroundColor = SKColors.White;
-            Topbar(drawer, topbar_height);
-        }
-
             
-        // static void PopItems(drawer, topbar_height);
-
-        static void Topbar(CPDrawer drawer, int topbar_height)
+            Drawer.BackgroundColor = SKColors.White;
+            Topbar();
+        }
+        static void Topbar()
         {
             Dictionary<string, string[]> categories = new()
             {
@@ -130,11 +129,11 @@ namespace GUI
             string[] root_categories = [.. categories.Keys];
             string selected_category = "weapons";
 
-            drawer.AddRectangle(0, 0, drawer.Width, topbar_height, SKColors.LightGray);
+            Drawer.AddRectangle(0, 0, Drawer.Width, Topbar_height, SKColors.LightGray);
             for (int i = 0; i < root_categories.Length; i++)
             {
                 SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
-                drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
+                Drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
             }
             RenderSelectedCategoryContent();
 
@@ -145,31 +144,31 @@ namespace GUI
                 if (!categories.TryGetValue(selected_category, out string[]? activeSubcategories) || activeSubcategories == null) return;
                 if (selected_category == "cart")
                 {
-                    CartGUI(drawer, topbar_height);
+                    CartGUI();
                 }
                 else
                 {
-                    Rarity(topbar_height, drawer);
+                    Rarity();
                 }
                 
-                drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
+                Drawer.AddRectangle(0, 0, 400, Topbar_height, SKColors.LightGray);
                 for (int i = 0; i < root_categories.Length; i++)
                 {
                     SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
-                    drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
+                    Drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
                 }
-                LayoutBounds bounds = DrawItem(drawer, activeSubcategories, topbar_height);
+                LayoutBounds bounds = DrawItem(activeSubcategories);
                 int[] max_item_counts = bounds.MaxItemCounts;
 
                 // Update dynamic bounds scrolling limits reactively
-                maxScrollX = Math.Max(0, bounds.TotalContentWidth - drawer.Width);
-                maxScrollY = Math.Max(0, bounds.TotalContentHeight - drawer.Height);
+                maxScrollX = Math.Max(0, bounds.TotalContentWidth - Drawer.Width);
+                maxScrollY = Math.Max(0, bounds.TotalContentHeight - Drawer.Height);
 
                 scrollOffsetX = Math.Clamp(scrollOffsetX, 0, maxScrollX);
                 scrollOffsetY = Math.Clamp(scrollOffsetY, 0, maxScrollY);
 
                 int currentXMarker = 10;
-                int graphicItemSizeWithPadding = topbar_height + 10;
+                int graphicItemSizeWithPadding = Topbar_height + 10;
 
                 for (int i = 0; i < activeSubcategories.Length; i++)
                 {
@@ -178,14 +177,14 @@ namespace GUI
                     int totalAllocatedColumnWidth = Math.Max(textLabelColumnWidth, maxGraphicWidthOccupied);
 
                     // Apply horizontal shift boundary logic to title texts
-                    drawer.AddText(activeSubcategories[i], 12, currentXMarker - scrollOffsetX, (topbar_height * 2) - 15, SKColors.Black);
+                    Drawer.AddText(activeSubcategories[i], 12, currentXMarker - scrollOffsetX, (Topbar_height * 2) - 15, SKColors.Black);
                     currentXMarker += totalAllocatedColumnWidth;
                 }
                 // Console.WriteLine(scrollOffsetX);
-                drawer.Render();
+                Drawer.Render();
             }
 
-            drawer.MouseLeftClick += (point, drwr) =>
+            Drawer.MouseLeftClick += (point, drwr) =>
             {
                 
                 Console.WriteLine($"x: {point.X}, y: {point.Y}", "info");
@@ -197,7 +196,7 @@ namespace GUI
                         int btnLeft = 5 + (50 * i);
                         int btnRight = btnLeft + 40;
 
-                        if (point.X >= btnLeft && point.X <= btnRight)
+                        if (point.X >= btnLeft && point.X <= btnRight && selected_category != root_categories[i])
                         {
                             selected_category = root_categories[i];
                             selectionChanged = true;
@@ -209,38 +208,40 @@ namespace GUI
                         scrollOffsetX = 0;
                         scrollOffsetY = 0;
 
-                        drawer.AddRectangle(0, 0, 400, topbar_height, SKColors.LightGray);
+                        Drawer.AddRectangle(0, 0, 400, Topbar_height, SKColors.LightGray);
                         for (int i = 0; i < root_categories.Length; i++)
                         {
                             SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
-                            drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
+                            Drawer.AddRectangle(5 + (50 * i), 5, 40, 40, btnColor);
                         }
-                        
+                        RenderSelectedCategoryContent();
                     }
-
+                    
                 }
                 for (int i = 0; i < ItemRegistry.Count; i++)
                 {
-                    if (ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX < point.X && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX > point.X)
+                    if (ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX < point.X && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX + Topbar_height > point.X && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoY < point.Y && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoY + 50 > point.Y)
                     {
-                        Console.WriteLine(ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name);
+                        RenderSelectedCategoryContent();
+                        Console.WriteLine($"tRUE ITEM:{ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name}");
+                        ItemSlectGUI(ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name);
                     }
                 }
-                RenderSelectedCategoryContent();
+                
             };
 
-            drawer.MouseScroll += (delta, drwr) =>
+            Drawer.MouseScroll += (delta, drwr) =>
             {
                 int scrollSpeed = 30;
 
 
                 if (selected_category != "cart")
                 {
-                    scrollOffsetX = scrollOffsetX + (Convert.ToInt32(delta) * scrollSpeed);
+                    scrollOffsetX =+ (Convert.ToInt32(delta) * scrollSpeed);
                 }
                 else
                 {
-                    scrollOffsetY = scrollOffsetY + (Convert.ToInt32(delta) * scrollSpeed);
+                    scrollOffsetY =+ (Convert.ToInt32(delta) * scrollSpeed);
                 }
 
                 RenderSelectedCategoryContent();
@@ -250,29 +251,29 @@ namespace GUI
 
         }
 
-        static void Rarity(int topbar_height, CPDrawer drawer)
+        static void Rarity()
         {
             CRectangle[] rec = new CRectangle[6]; // Adjusted size to match 6 color options
-            var rarityGroup = drawer.AddGroup(0, topbar_height);
+            var rarityGroup = Drawer.AddGroup(0, Topbar_height);
             string[] color_rgb = ["#ffffff", "#0066cc", "#32cac8", "#b900ff", "#ff6600", "#f74120"];
             
             for (int i = 0; i < rec.Length; i++)
             {
-                rec[i] = new CRectangle(0, topbar_height * (1 + i), drawer.Width, topbar_height, SKColor.Parse(color_rgb[i]));
+                rec[i] = new CRectangle(0, Topbar_height * (1 + i), Drawer.Width, Topbar_height, SKColor.Parse(color_rgb[i]));
                 rarityGroup.Add(rec[i]);
             }
             
-            drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height, SKColors.LightGray);
-            drawer.Render();
+            Drawer.AddRectangle(0, Topbar_height, Drawer.Width, Topbar_height, SKColors.LightGray);
+            Drawer.Render();
         }
 
-        static LayoutBounds DrawItem(CPDrawer drawer, string[] cat_sub, int topbar_height)
+        static LayoutBounds DrawItem(string[] cat_sub)
         {
             int[] max_item_counts = new int[cat_sub.Length];
             int[,] cat_sub_counts = new int[6, cat_sub.Length];
 
-            int maxPixelXReached = drawer.Width;
-            int maxPixelYReached = drawer.Height;
+            int maxPixelXReached = Drawer.Width;
+            int maxPixelYReached = Drawer.Height;
 
             string? item = null;
 
@@ -284,58 +285,64 @@ namespace GUI
                 return new LayoutBounds { MaxItemCounts = max_item_counts, TotalContentWidth = maxPixelXReached, TotalContentHeight = maxPixelYReached };
             }
 
-            List<string> files = new(Directory.GetFiles(item, "*.txt"));
+            List<string> files = [.. Directory.GetFiles(item, "*.txt")];
             files.RemoveAll(file => string.Equals(Path.GetFileNameWithoutExtension(file), "preset", StringComparison.OrdinalIgnoreCase));
-
             // Store valid items alongside their grid coordinates for Pass 2
             var itemsToDraw = new List<(ItemData Data, int ClassIdx, int CatIdx, int SlotIdx, int Y)>();
 
-            // PASS 1: Parse files and count items per column so column widths are finalized
+            // PASS 1: Load from cache or parse file, then count items per column
             foreach (string file in files)
             {
-                ItemData currentItem = new() { Name = Path.GetFileNameWithoutExtension(file) };
-                foreach (string line in File.ReadAllLines(file))
+                string itemName = Path.GetFileNameWithoutExtension(file);
+
+                // Check if already in ItemRegistry; if not, parse it from the file
+                if (!ItemRegistry.TryGetValue(itemName, out ItemData? currentItem))
                 {
-                    if (string.IsNullOrWhiteSpace(line) || !line.Contains('=')) continue;
-
-                    string[] parts = line.Split('=', 2);
-                    string key = parts[0].Trim().ToLower();
-                    string val = parts[1].Trim();
-                    if (string.IsNullOrEmpty(val)) continue;
-
-                    switch (key)
+                    currentItem = new ItemData { Name = itemName };
+                    foreach (string line in File.ReadAllLines(file))
                     {
-                        case "class": currentItem.Class = val.ToLower(); break;
-                        case "cat": currentItem.Cat = val; break;
-                        case "fac": currentItem.Fac = val; break;
-                        case "scrap": currentItem.Scrap = int.TryParse(val, out int scr) ? scr : 0; break;
-                        case "copper": currentItem.Copper = int.TryParse(val, out int cop) ? cop : 0; break;
-                        case "wire": currentItem.Wire = int.TryParse(val, out int wir) ? wir : 0; break;
-                        case "plastic": currentItem.Plastic = int.TryParse(val, out int pla) ? pla : 0; break;
-                        case "ore": currentItem.Ore = int.TryParse(val, out int oreg) ? oreg : 0; break;
-                        case "coin": currentItem.Coin = int.TryParse(val, out int coi) ? coi : 0; break;
-                        case "batt": currentItem.Battery = int.TryParse(val, out int bat) ? bat : 0; break;
-                        case "add":
-                            if (val.Contains(','))
-                            {
-                                string[] componentParts = val.Split(',', 2);
-                                string subItemName = componentParts[0].Replace(".txt", "").Trim();
-                                int quantity = int.TryParse(componentParts[1].Trim(), out int qty) ? qty : 1;
-                                currentItem.Recipe.Add(new RecipeComponent { ItemName = subItemName, Quantity = quantity });
-                            }
-                            break;
-                        case "ammo": currentItem.Ammo = int.TryParse(val, out int am) ? am : 0; break;
-                        case "mass": currentItem.Mass = int.TryParse(val, out int mas) ? mas : 0; break;
-                        case "energy": currentItem.Energy = int.TryParse(val, out int en) ? en : 0; break;
-                        case "acc": currentItem.Acc = int.TryParse(val, out int ac) ? ac : 0; break;
-                        case "range": currentItem.Range = int.TryParse(val, out int ran) ? ran : 0; break;
-                        case "fire": currentItem.Fire = int.TryParse(val, out int fi) ? fi : 0; break;
-                        case "hit": currentItem.Hit = int.TryParse(val, out int ht) ? ht : 0; break;
+                        if (string.IsNullOrWhiteSpace(line) || !line.Contains('=')) continue;
+
+                        string[] parts = line.Split('=', 2);
+                        string key = parts[0].Trim().ToLower();
+                        string val = parts[1].Trim();
+                        if (string.IsNullOrEmpty(val)) continue;
+
+                        switch (key)
+                        {
+                            case "class": currentItem.Class = val.ToLower(); break;
+                            case "cat": currentItem.Cat = val; break;
+                            case "fac": currentItem.Fac = val; break;
+                            case "scrap": currentItem.Scrap = int.TryParse(val, out int scr) ? scr : 0; break;
+                            case "copper": currentItem.Copper = int.TryParse(val, out int cop) ? cop : 0; break;
+                            case "wire": currentItem.Wire = int.TryParse(val, out int wir) ? wir : 0; break;
+                            case "plastic": currentItem.Plastic = int.TryParse(val, out int pla) ? pla : 0; break;
+                            case "ore": currentItem.Ore = int.TryParse(val, out int oreg) ? oreg : 0; break;
+                            case "coin": currentItem.Coin = int.TryParse(val, out int coi) ? coi : 0; break;
+                            case "batt": currentItem.Battery = int.TryParse(val, out int bat) ? bat : 0; break;
+                            case "add":
+                                if (val.Contains(','))
+                                {
+                                    string[] componentParts = val.Split(',', 2);
+                                    string subItemName = componentParts[0].Replace(".txt", "").Trim();
+                                    int quantity = int.TryParse(componentParts[1].Trim(), out int qty) ? qty : 1;
+                                    currentItem.Recipe.Add(new RecipeComponent { ItemName = subItemName, Quantity = quantity });
+                                }
+                                break;
+                            case "ammo": currentItem.Ammo = int.TryParse(val, out int am) ? am : 0; break;
+                            case "mass": currentItem.Mass = int.TryParse(val, out int mas) ? mas : 0; break;
+                            case "energy": currentItem.Energy = int.TryParse(val, out int en) ? en : 0; break;
+                            case "acc": currentItem.Acc = int.TryParse(val, out int ac) ? ac : 0; break;
+                            case "range": currentItem.Range = int.TryParse(val, out int ran) ? ran : 0; break;
+                            case "fire": currentItem.Fire = int.TryParse(val, out int fi) ? fi : 0; break;
+                            case "hit": currentItem.Hit = int.TryParse(val, out int ht) ? ht : 0; break;
+                        }
                     }
+
+                    ItemRegistry[currentItem.Name] = currentItem;
                 }
 
-                ItemRegistry[currentItem.Name] = currentItem;
-
+                // Calculate grid placement for BOTH cached and newly parsed items
                 int currentClassIndex = currentItem.Class switch
                 {
                     "common" => 0,
@@ -358,13 +365,13 @@ namespace GUI
                         max_item_counts[currentCatIndex] = cat_sub_counts[currentClassIndex, currentCatIndex];
                     }
 
-                    int y = topbar_height * (2 + currentClassIndex);
+                    int y = Topbar_height * (2 + currentClassIndex);
                     itemsToDraw.Add((currentItem, currentClassIndex, currentCatIndex, slotIndex, y));
                 }
             }
 
             // Calculate the cumulative starting X position for every subcategory column
-            int itemSpacing = topbar_height + 10;
+            int itemSpacing = Topbar_height + 10;
             int[] columnStartX = new int[cat_sub.Length];
             int runningX = 10; // Matches currentXMarker = 10 in RenderSelectedCategoryContent
 
@@ -378,22 +385,25 @@ namespace GUI
             maxPixelXReached = Math.Max(maxPixelXReached, runningX);
 
             // PASS 2: Draw each item using its column's true starting X
-            foreach (var entry in itemsToDraw)
+            foreach (var (Data, ClassIdx, CatIdx, SlotIdx, Y) in itemsToDraw)
             {
-                int x = columnStartX[entry.CatIdx] + (entry.SlotIdx * itemSpacing);
-                if (entry.Y + itemSpacing > maxPixelYReached) maxPixelYReached = entry.Y + itemSpacing;
+                Data.LocoX = -50;
+                Data.LocoY = -50;
+                int x = columnStartX[CatIdx] + (SlotIdx * itemSpacing);
+                if (Y + itemSpacing > maxPixelYReached) maxPixelYReached = Y + itemSpacing;
 
                 int scrolledX = x - scrollOffsetX;
-                int scrolledY = entry.Y - scrollOffsetY;
+                int scrolledY = Y - scrollOffsetY;
 
-                string imagePath = Path.Combine(item, "images", $"{entry.Data.Name}.png");
+                string imagePath = Path.Combine(item, "images", $"{Data.Name}.png");
+                Console.WriteLine(imagePath);
                 if (File.Exists(imagePath) &&
-                    scrolledX >= -topbar_height && scrolledX <= drawer.Width &&
-                    scrolledY >= topbar_height && scrolledY <= drawer.Height)
+                    scrolledX >= -Topbar_height && scrolledX <= Drawer.Width &&
+                    scrolledY >= Topbar_height && scrolledY <= Drawer.Height)
                 {
-                    entry.Data.LocoX = scrolledX;
-                    entry.Data.LocoY = scrolledY;
-                    drawer.AddImage(imagePath, scrolledX, scrolledY, topbar_height, topbar_height);
+                    Data.LocoX = scrolledX;
+                    Data.LocoY = scrolledY;
+                    Drawer.AddImage(imagePath, scrolledX, scrolledY, Topbar_height, Topbar_height);
                 }
             }
 
@@ -443,11 +453,11 @@ namespace GUI
             return bill;
         }
 
-        static void CartGUI(CPDrawer drawer, int topbar_height)
+        static void CartGUI()
         {
-            drawer.AddRectangle(0, topbar_height, drawer.Width, topbar_height * 7, SKColors.LightGray);
+            Drawer.AddRectangle(0, Topbar_height, Drawer.Width, Topbar_height * 7, SKColors.LightGray);
             
-            drawer.MouseLeftClick += (point, drwr) =>
+            Drawer.MouseLeftClick += (point, drwr) =>
             {
 
 
@@ -458,6 +468,15 @@ namespace GUI
                     
                 }
             };
+        }
+        static void ItemSlectGUI(string ItemName)
+        {
+
+            Drawer.MeasureText(ItemRegistry[ItemName].Name, font_);
+            int Text = 
+            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Text, Topbar_height, SKColors.White, 2, SKColors.Black);
+            Drawer.AddTextAligned(ItemRegistry[ItemName].Name, ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, font_, SKColors.Black);
+            return;
         }
     }
 }
