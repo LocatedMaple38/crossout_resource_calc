@@ -472,9 +472,14 @@ namespace GUI
         static void ItemSlectGUI(string ItemName)
         {
 
-            Drawer.MeasureText(ItemRegistry[ItemName].Name, font_);
-            int Text = 
-            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Text, Topbar_height, SKColors.White, 2, SKColors.Black);
+            
+            int Width = Topbar_height;
+            int Height = Topbar_height;
+
+            Width > Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Width ? Width : Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Width;
+            Height > Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Height ? Width : Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Height;
+
+            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Width, Height, SKColors.White, 2, SKColors.Black);
             Drawer.AddTextAligned(ItemRegistry[ItemName].Name, ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, font_, SKColors.Black);
             return;
         }
