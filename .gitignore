@@ -1,4 +1,25 @@
+# IDE settings
+/.vs/
 **/.vs/
-/GUI/.vs/
-**/Properties/
+**/.idea/
+
+# Build outputs
+**/bin/
 **/obj/
+**/out/
+**/dist/
+**/Properties/
+
+# User-specific files
+*.user
+*.suo
+*.sln.docstates
+
+# Test coverage and logs
+coverage/
+*.coverage
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
