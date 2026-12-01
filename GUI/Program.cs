@@ -21,7 +21,7 @@ namespace GUI
     class Program
     {
         // Key: Item file name (e.g. "Vector"), Value: Its parsed stats and resource costs
-        static readonly Dictionary<string, ItemData> ItemRegistry = new(StringComparer.OrdinalIgnoreCase);
+        static Dictionary<string, ItemData> ItemRegistry = new(StringComparer.OrdinalIgnoreCase);
 
         // Move scrolling variables to class level so both Topbar and DrawItem can see them
         static int scrollOffsetX = 0;
@@ -39,6 +39,7 @@ namespace GUI
             public int Copper { get; set; }
             public int Wire { get; set; }
             public int Plastic { get; set; }
+            public int Eletronics { get; set; }
             public int Ore { get; set; }
             public int Coin { get; set; }
         }
@@ -61,11 +62,12 @@ namespace GUI
             public int Copper { get; set; }
             public int Wire { get; set; }
             public int Plastic { get; set; }
+            public int Eletronics { get; set; }
             public int Ore { get; set; }
             public int Coin { get; set; }
             public int Battery { get; set;}
 
-            // Item Sp[]ecifications / Stats
+            // Item Specifications / Stats
             public string Fac { get; set; } = "";
             public int Add { get; set; }
             public int Ammo { get; set; }
@@ -99,6 +101,7 @@ namespace GUI
             
             Drawer.BackgroundColor = SKColors.White;
             Topbar();
+            Console.ReadLine();
         }
         static void Topbar()
         {
@@ -186,7 +189,7 @@ namespace GUI
 
             Drawer.MouseLeftClick += (point, drwr) =>
             {
-                
+                RenderSelectedCategoryContent();
                 Console.WriteLine($"x: {point.X}, y: {point.Y}", "info");
                 if (point.Y <= 45)
                 {
@@ -227,7 +230,6 @@ namespace GUI
                         ItemSlectGUI(ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name);
                     }
                 }
-                
             };
 
             Drawer.MouseScroll += (delta, drwr) =>
@@ -317,6 +319,7 @@ namespace GUI
                             case "copper": currentItem.Copper = int.TryParse(val, out int cop) ? cop : 0; break;
                             case "wire": currentItem.Wire = int.TryParse(val, out int wir) ? wir : 0; break;
                             case "plastic": currentItem.Plastic = int.TryParse(val, out int pla) ? pla : 0; break;
+                            case "elec": currentItem.Eletronics = int.TryParse(val, out int ele) ? ele : 0; break;
                             case "ore": currentItem.Ore = int.TryParse(val, out int oreg) ? oreg : 0; break;
                             case "coin": currentItem.Coin = int.TryParse(val, out int coi) ? coi : 0; break;
                             case "batt": currentItem.Battery = int.TryParse(val, out int bat) ? bat : 0; break;
@@ -338,7 +341,7 @@ namespace GUI
                             case "hit": currentItem.Hit = int.TryParse(val, out int ht) ? ht : 0; break;
                         }
                     }
-
+                    
                     ItemRegistry[currentItem.Name] = currentItem;
                 }
 
@@ -396,7 +399,7 @@ namespace GUI
                 int scrolledY = Y - scrollOffsetY;
 
                 string imagePath = Path.Combine(item, "images", $"{Data.Name}.png");
-                Console.WriteLine(imagePath);
+                //Console.WriteLine(imagePath);
                 if (File.Exists(imagePath) &&
                     scrolledX >= -Topbar_height && scrolledX <= Drawer.Width &&
                     scrolledY >= Topbar_height && scrolledY <= Drawer.Height)
@@ -471,16 +474,78 @@ namespace GUI
         }
         static void ItemSlectGUI(string ItemName)
         {
-
-            
             int Width = Topbar_height;
             int Height = Topbar_height;
 
-            Width > Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Width ? Width : Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Width;
-            Height > Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Height ? Width : Drawer.MeasureText(ItemRegistry[ItemName].Name, font_).Height;
+            string name = $"Name: {ItemRegistry[ItemName].Name}";
+            int _name = ItemRegistry[ItemName].LocoY + 5;
+            string faction =  $"Faction: {ItemRegistry[ItemName].Fac}";
+            int _faction = _name + Drawer.MeasureText(faction, font_).Height + 5;
+            string scrap = $"Scrap: {ItemRegistry[ItemName].Scrap}";
+            int _scrap = _faction + Drawer.MeasureText(scrap, font_).Height + 5;
+            string copper = $"Copper: {ItemRegistry[ItemName].Copper}";
+            int _copper = _scrap + Drawer.MeasureText(copper, font_).Height + 5;
+            string wire = $"Wires: {ItemRegistry[ItemName].Wire}";
+            int _wire = _copper + Drawer.MeasureText(wire, font_).Height + 5;
+            string plastic = $"Plastic: {ItemRegistry[ItemName].Plastic}";
+            int _plastic = _wire + Drawer.MeasureText(plastic, font_).Height + 5;
+            string battery = $"Batterey: {ItemRegistry[ItemName].Battery}";
+            int _battery = _plastic + Drawer.MeasureText(battery, font_).Height + 5;
+            string eletronics = $"Eletronics: {ItemRegistry[ItemName].Eletronics}";
+            int _eletronics = _battery + Drawer.MeasureText(eletronics, font_).Height + 5;
+            string ore = $"Ore: {ItemRegistry[ItemName].Ore}";
+            int _ore = _eletronics + Drawer.MeasureText(ore, font_).Height + 5;
+            string coin = $"Coin: {ItemRegistry[ItemName].Coin}";
+            int _coin = _ore + Drawer.MeasureText(coin, font_).Height + 5;
+            Height = _coin;
+            Width = Math.Max(Width, Drawer.MeasureText(name, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(faction, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(scrap, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(copper, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(wire, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(plastic, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(eletronics, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(ore, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(coin, font_).Width);
+            Width = Math.Max(Width, Drawer.MeasureText(battery, font_).Width);
 
-            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Width, Height, SKColors.White, 2, SKColors.Black);
-            Drawer.AddTextAligned(ItemRegistry[ItemName].Name, ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, font_, SKColors.Black);
+            string[] dependency = new string[ItemRegistry[ItemName].Recipe.Count];
+            int[] _dependency = new int[ItemRegistry[ItemName].Recipe.Count];
+
+            if (ItemRegistry[ItemName].Recipe.TryGetNonEnumeratedCount(out int dependency_count))
+            {
+                Console.WriteLine("Hello");
+                Console.WriteLine(dependency_count);
+                for (int i = 0; i < dependency_count; i++)
+                {
+                    dependency[i] = $"Item dependency: {ItemRegistry[ItemName].Recipe[i].ItemName}, Quantity: {ItemRegistry[ItemName].Recipe[i].Quantity}";
+                    Width = Math.Max(Width, Drawer.MeasureText(dependency[i], font_).Width);
+                    _dependency[i] = (i == 0) ? _coin + Drawer.MeasureText(coin, font_).Height + 5 : (_dependency[i - 1] + Drawer.MeasureText(dependency[i], font_).Height + 5);
+                    Height = _dependency[i];
+                }
+            }
+            int y = ItemRegistry[ItemName].LocoY + Height > Drawer.Height ? Math.Abs(Drawer.Height - Height) : ItemRegistry[ItemName].LocoY;
+            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, y, Width, Height, SKColors.White, 2, SKColors.Black);
+            
+            Drawer.AddTextAligned(name, ItemRegistry[ItemName].LocoX + Topbar_height, _name, font_, SKColors.Black);
+            Drawer.AddTextAligned(faction, ItemRegistry[ItemName].LocoX + Topbar_height, _faction, font_, SKColors.Black);
+            Drawer.AddTextAligned(scrap, ItemRegistry[ItemName].LocoX + Topbar_height, _scrap, font_, SKColors.Black);
+            Drawer.AddTextAligned(copper, ItemRegistry[ItemName].LocoX + Topbar_height, _copper, font_, SKColors.Black);
+            Drawer.AddTextAligned(wire, ItemRegistry[ItemName].LocoX + Topbar_height, _wire, font_, SKColors.Black);
+            Drawer.AddTextAligned(plastic, ItemRegistry[ItemName].LocoX + Topbar_height, _plastic, font_, SKColors.Black);
+            Drawer.AddTextAligned(battery, ItemRegistry[ItemName].LocoX + Topbar_height, _battery, font_, SKColors.Black);
+            Drawer.AddTextAligned(eletronics, ItemRegistry[ItemName].LocoX + Topbar_height, _eletronics, font_, SKColors.Black);
+            Drawer.AddTextAligned(ore, ItemRegistry[ItemName].LocoX + Topbar_height, _ore, font_,SKColors.Black);
+            Drawer.AddTextAligned(coin, ItemRegistry[ItemName].LocoX + Topbar_height, _coin, font_, SKColors.Black);
+
+            if (ItemRegistry[ItemName].Recipe.TryGetNonEnumeratedCount(out int _dependency_count))
+            {
+                for (int i = 0; i < _dependency_count; i++)
+                {
+                    Console.WriteLine(dependency[i]);
+                    Drawer.AddTextAligned(dependency[i], ItemRegistry[ItemName].LocoX + Topbar_height, _dependency[i], font_, SKColors.Black);
+                }
+            }
             return;
         }
     }
