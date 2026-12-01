@@ -1,3 +1,4 @@
-**/.vs/*
-**/Properties/*
-**/obj/*
+**/.vs/
+/GUI/.vs/
+**/Properties/
+**/obj/
