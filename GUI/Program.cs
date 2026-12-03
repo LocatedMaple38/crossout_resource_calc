@@ -1,4 +1,7 @@
-﻿using Avalonia.Remote.Protocol.Input;
+﻿using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
+using Avalonia.Remote.Protocol.Input;
 using CrossPlatformDrawer;
 using CrossPlatformDrawer.Shapes;
 using SkiaSharp;
@@ -15,6 +18,7 @@ using System.Runtime.CompilerServices;
 using System.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
+//using 
 
 
 namespace GUI
@@ -30,8 +34,8 @@ namespace GUI
         static int maxScrollX = 0;
         static int maxScrollY = 0;
         static readonly int Topbar_height = 50;
-        static readonly CPDrawer Drawer = new(400, 400, false, default);
-        PopoutWindow popoutWindow = new();
+        static CPDrawer Drawer = new CPDrawer(400, 400, false, default);
+        
         static int font_ = 10;
 
         public class ResourceBill
@@ -99,10 +103,9 @@ namespace GUI
 
         static void Main()
         {
-            
+            Avalonia.Media.TextFormatting.DrawableTextRun textRun;
             Drawer.BackgroundColor = SKColors.LightGray;
             Topbar();
-            Console.ReadLine();
         }
         static void Topbar()
         {
@@ -475,12 +478,11 @@ namespace GUI
         }
         static void ItemSlectGUI(string ItemName)
         {
-            int Width = Topbar_height;
             int Height = Topbar_height;
-            // popoutWindow
+            int Width = Topbar_height;
             string name = $"Name: {ItemRegistry[ItemName].Name}";
             int _name = ItemRegistry[ItemName].LocoY + 5;
-            string faction =  $"Faction: {ItemRegistry[ItemName].Fac}";
+            string faction = $"Faction: {ItemRegistry[ItemName].Fac}";
             int _faction = _name + Drawer.MeasureText(faction, font_).Height + 5;
             string scrap = $"Scrap: {ItemRegistry[ItemName].Scrap}";
             int _scrap = _faction + Drawer.MeasureText(scrap, font_).Height + 5;
@@ -509,12 +511,12 @@ namespace GUI
             Width = Math.Max(Width, Drawer.MeasureText(ore, font_).Width);
             Width = Math.Max(Width, Drawer.MeasureText(coin, font_).Width);
             Width = Math.Max(Width, Drawer.MeasureText(battery, font_).Width);
-
             string[] dependency = new string[ItemRegistry[ItemName].Recipe.Count];
             int[] _dependency = new int[ItemRegistry[ItemName].Recipe.Count];
 
             if (ItemRegistry[ItemName].Recipe.TryGetNonEnumeratedCount(out int dependency_count))
             {
+
                 Console.WriteLine("Hello");
                 Console.WriteLine(dependency_count);
                 for (int i = 0; i < dependency_count; i++)
@@ -525,8 +527,9 @@ namespace GUI
                     Height = _dependency[i];
                 }
             }
-            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Width, Height, SKColors.White, 2, SKColors.Black);
-            
+
+            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Width, Height);
+
             Drawer.AddTextAligned(name, ItemRegistry[ItemName].LocoX + Topbar_height, _name, font_, SKColors.Black);
             Drawer.AddTextAligned(faction, ItemRegistry[ItemName].LocoX + Topbar_height, _faction, font_, SKColors.Black);
             Drawer.AddTextAligned(scrap, ItemRegistry[ItemName].LocoX + Topbar_height, _scrap, font_, SKColors.Black);
@@ -535,9 +538,9 @@ namespace GUI
             Drawer.AddTextAligned(plastic, ItemRegistry[ItemName].LocoX + Topbar_height, _plastic, font_, SKColors.Black);
             Drawer.AddTextAligned(battery, ItemRegistry[ItemName].LocoX + Topbar_height, _battery, font_, SKColors.Black);
             Drawer.AddTextAligned(eletronics, ItemRegistry[ItemName].LocoX + Topbar_height, _eletronics, font_, SKColors.Black);
-            Drawer.AddTextAligned(ore, ItemRegistry[ItemName].LocoX + Topbar_height, _ore, font_,SKColors.Black);
+            Drawer.AddTextAligned(ore, ItemRegistry[ItemName].LocoX + Topbar_height, _ore, font_, SKColors.Black);
             Drawer.AddTextAligned(coin, ItemRegistry[ItemName].LocoX + Topbar_height, _coin, font_, SKColors.Black);
-            
+
             if (ItemRegistry[ItemName].Recipe.TryGetNonEnumeratedCount(out int _dependency_count))
             {
                 for (int i = 0; i < _dependency_count; i++)
