@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "gui": {
+    "GUI": {
       "commandName": "Project",
       "workingDirectory": "/home/maple/git/crossout_resource_calc",
       "hotReloadEnabled": false
