@@ -16,6 +16,7 @@ using System.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
 
+
 namespace GUI
 {
     class Program
@@ -30,7 +31,7 @@ namespace GUI
         static int maxScrollY = 0;
         static readonly int Topbar_height = 50;
         static readonly CPDrawer Drawer = new(400, 400, false, default);
-
+        PopoutWindow popoutWindow = new();
         static int font_ = 10;
 
         public class ResourceBill
@@ -87,7 +88,7 @@ namespace GUI
             public string ItemName { get; set; } = "";
             public int Quantity { get; set; }
         }
-
+        
         public class Cart
         {
             public string CartName { get; set; } = "Cart";
@@ -99,7 +100,7 @@ namespace GUI
         static void Main()
         {
             
-            Drawer.BackgroundColor = SKColors.White;
+            Drawer.BackgroundColor = SKColors.LightGray;
             Topbar();
             Console.ReadLine();
         }
@@ -458,7 +459,7 @@ namespace GUI
 
         static void CartGUI()
         {
-            Drawer.AddRectangle(0, Topbar_height, Drawer.Width, Topbar_height * 7, SKColors.LightGray);
+            Drawer.AddRectangle(0, Topbar_height, Drawer.Width, Drawer.Height, SKColors.LightGray);
             
             Drawer.MouseLeftClick += (point, drwr) =>
             {
@@ -476,7 +477,7 @@ namespace GUI
         {
             int Width = Topbar_height;
             int Height = Topbar_height;
-
+            // popoutWindow
             string name = $"Name: {ItemRegistry[ItemName].Name}";
             int _name = ItemRegistry[ItemName].LocoY + 5;
             string faction =  $"Faction: {ItemRegistry[ItemName].Fac}";
@@ -524,8 +525,7 @@ namespace GUI
                     Height = _dependency[i];
                 }
             }
-            int y = ItemRegistry[ItemName].LocoY + Height > Drawer.Height ? Math.Abs(Drawer.Height - Height) : ItemRegistry[ItemName].LocoY;
-            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, y, Width, Height, SKColors.White, 2, SKColors.Black);
+            Drawer.AddRectangle(ItemRegistry[ItemName].LocoX + Topbar_height, ItemRegistry[ItemName].LocoY, Width, Height, SKColors.White, 2, SKColors.Black);
             
             Drawer.AddTextAligned(name, ItemRegistry[ItemName].LocoX + Topbar_height, _name, font_, SKColors.Black);
             Drawer.AddTextAligned(faction, ItemRegistry[ItemName].LocoX + Topbar_height, _faction, font_, SKColors.Black);
@@ -537,7 +537,7 @@ namespace GUI
             Drawer.AddTextAligned(eletronics, ItemRegistry[ItemName].LocoX + Topbar_height, _eletronics, font_, SKColors.Black);
             Drawer.AddTextAligned(ore, ItemRegistry[ItemName].LocoX + Topbar_height, _ore, font_,SKColors.Black);
             Drawer.AddTextAligned(coin, ItemRegistry[ItemName].LocoX + Topbar_height, _coin, font_, SKColors.Black);
-
+            
             if (ItemRegistry[ItemName].Recipe.TryGetNonEnumeratedCount(out int _dependency_count))
             {
                 for (int i = 0; i < _dependency_count; i++)
