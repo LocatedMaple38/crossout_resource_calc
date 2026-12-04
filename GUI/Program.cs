@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls;
+using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Remote.Protocol.Input;
@@ -18,7 +18,6 @@ using System.Runtime.CompilerServices;
 using System.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
-//using 
 
 
 namespace GUI
@@ -34,7 +33,7 @@ namespace GUI
         static int maxScrollX = 0;
         static int maxScrollY = 0;
         static readonly int Topbar_height = 50;
-        static CPDrawer Drawer = new CPDrawer(400, 400, false, default);
+        static CPDrawer Drawer = new CPDrawer(400, 600, false, default);
         
         static int font_ = 10;
 
@@ -103,7 +102,6 @@ namespace GUI
 
         static void Main()
         {
-            Avalonia.Media.TextFormatting.DrawableTextRun textRun;
             Drawer.BackgroundColor = SKColors.LightGray;
             Topbar();
         }
@@ -158,7 +156,7 @@ namespace GUI
                     Rarity();
                 }
                 
-                Drawer.AddRectangle(0, 0, 400, Topbar_height, SKColors.LightGray);
+                Drawer.AddRectangle(0, 0, Drawer.Width, Topbar_height, SKColors.LightGray);
                 for (int i = 0; i < root_categories.Length; i++)
                 {
                     SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
@@ -187,7 +185,6 @@ namespace GUI
                     Drawer.AddText(activeSubcategories[i], 12, currentXMarker - scrollOffsetX, (Topbar_height * 2) - 15, SKColors.Black);
                     currentXMarker += totalAllocatedColumnWidth;
                 }
-                // Console.WriteLine(scrollOffsetX);
                 Drawer.Render();
             }
 
@@ -215,7 +212,7 @@ namespace GUI
                         scrollOffsetX = 0;
                         scrollOffsetY = 0;
 
-                        Drawer.AddRectangle(0, 0, 400, Topbar_height, SKColors.LightGray);
+                        Drawer.AddRectangle(0, 0, Drawer.Width, Topbar_height, SKColors.LightGray);
                         for (int i = 0; i < root_categories.Length; i++)
                         {
                             SKColor btnColor = (root_categories[i] == selected_category) ? SKColors.Red : SKColors.White;
@@ -229,8 +226,7 @@ namespace GUI
                 {
                     if (ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX < point.X && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoX + Topbar_height > point.X && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoY < point.Y && ItemRegistry[ItemRegistry.Keys.ElementAt(i)].LocoY + 50 > point.Y)
                     {
-                        RenderSelectedCategoryContent();
-                        Console.WriteLine($"tRUE ITEM:{ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name}");
+                        // RenderSelectedCategoryContent();
                         ItemSlectGUI(ItemRegistry[ItemRegistry.Keys.ElementAt(i)].Name);
                     }
                 }
@@ -240,7 +236,6 @@ namespace GUI
             {
                 int scrollSpeed = 30;
 
-
                 if (selected_category != "cart")
                 {
                     scrollOffsetX =+ (Convert.ToInt32(delta) * scrollSpeed);
@@ -249,27 +244,21 @@ namespace GUI
                 {
                     scrollOffsetY =+ (Convert.ToInt32(delta) * scrollSpeed);
                 }
-
                 RenderSelectedCategoryContent();
             };
-
-
-
         }
 
         static void Rarity()
         {
-            CRectangle[] rec = new CRectangle[6]; // Adjusted size to match 6 color options
             var rarityGroup = Drawer.AddGroup(0, Topbar_height);
+            Drawer.AddRectangle(0, Topbar_height, Drawer.Width, Drawer.Height, SKColors.LightGray);
             string[] color_rgb = ["#ffffff", "#0066cc", "#32cac8", "#b900ff", "#ff6600", "#f74120"];
             
-            for (int i = 0; i < rec.Length; i++)
+            for (int i = 0; i < color_rgb.Length; i++)
             {
-                rec[i] = new CRectangle(0, Topbar_height * (1 + i), Drawer.Width, Topbar_height, SKColor.Parse(color_rgb[i]));
-                rarityGroup.Add(rec[i]);
+                Drawer.AddRectangle(0, Topbar_height * (2 + i), Drawer.Width, Topbar_height, SKColor.Parse(color_rgb[i]));
             }
             
-            Drawer.AddRectangle(0, Topbar_height, Drawer.Width, Topbar_height, SKColors.LightGray);
             Drawer.Render();
         }
 
@@ -478,7 +467,7 @@ namespace GUI
         }
         static void ItemSlectGUI(string ItemName)
         {
-            int Height = Topbar_height;
+            int Height;
             int Width = Topbar_height;
             string name = $"Name: {ItemRegistry[ItemName].Name}";
             int _name = ItemRegistry[ItemName].LocoY + 5;
@@ -540,6 +529,7 @@ namespace GUI
             Drawer.AddTextAligned(eletronics, ItemRegistry[ItemName].LocoX + Topbar_height, _eletronics, font_, SKColors.Black);
             Drawer.AddTextAligned(ore, ItemRegistry[ItemName].LocoX + Topbar_height, _ore, font_, SKColors.Black);
             Drawer.AddTextAligned(coin, ItemRegistry[ItemName].LocoX + Topbar_height, _coin, font_, SKColors.Black);
+
 
             if (ItemRegistry[ItemName].Recipe.TryGetNonEnumeratedCount(out int _dependency_count))
             {
